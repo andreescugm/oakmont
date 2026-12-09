@@ -15,8 +15,7 @@ export default function Nav({ theme, onToggle, scrollY }: Props) {
     e.preventDefault()
     if (window.location.hash) window.location.hash = ''
     requestAnimationFrame(() => {
-      document.getElementById('tel-hero')?.focus()
-      document.getElementById('llamada')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      document.getElementById('agenda')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     })
   }
 
@@ -61,7 +60,7 @@ export default function Nav({ theme, onToggle, scrollY }: Props) {
             textTransform: 'uppercase', background: 'var(--copper)', color: '#fff',
             padding: '11px 18px', whiteSpace: 'nowrap',
           }}>
-            <span className="nav-precio">{PRECIO_MES} €/mes · </span>Probarlo
+            <span className="nav-precio">{PRECIO_MES} €/mes · </span>Agendar
           </a>
         </div>
       </div>

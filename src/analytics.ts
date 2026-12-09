@@ -7,12 +7,12 @@ import { UMAMI_SRC, UMAMI_WEBSITE_ID } from './config'
 const ORIGEN_KEY = 'ct-origen'
 
 export type Evento =
-  | 'llega'
-  | 've-precio'
-  | 'pide-llamada'
-  | 'deja-numero'
+  | 'llega'          // carga la página
+  | 'escucha-demo'   // pulsa la demo de voz
+  | 've-precio'      // llega al bloque de precio
+  | 'abre-agenda'    // llega al calendario
+  | 'agenda-llamada' // reserva confirmada en Cal
   | 'abre-whatsapp'
-  | 'abre-reserva'
 
 export interface Origen {
   utm: Record<string, string>

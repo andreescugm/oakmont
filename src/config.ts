@@ -4,20 +4,17 @@
 
 // ── Captación ──────────────────────────────────────────────────────────
 
-// Webhook que recibe el lead y dispara la llamada del agente (Make, n8n o
-// una función serverless). Mientras esté vacío, el lead se envía por correo
-// y hay que llamar a mano — que es justo lo que promete no pasar.
-export const LEAD_WEBHOOK_URL = ''
-
-// Respaldo mientras no haya webhook.
-export const LEAD_FALLBACK_EMAIL = 'ceo@andreescuoakmont.com'
-
-// URL pública de Cal.com. Vacía = se oculta el bloque de reserva.
+// Enlace público de Cal.com para la videollamada (ej:
+// 'https://cal.com/andreescu/contesta'). Acepta la URL entera: el componente
+// saca de ahí el origen y el enlace. Vacío = se muestra el aviso de respaldo.
 export const CAL_URL = ''
 
 // WhatsApp Business con prefijo, solo dígitos (ej: '34600111222').
 // Vacío = el botón flotante no aparece.
 export const WHATSAPP_NUMBER = ''
+
+// Correo visible como alternativa a la agenda.
+export const EMAIL_CONTACTO = 'ceo@andreescuoakmont.com'
 
 // ── Medición ───────────────────────────────────────────────────────────
 // Umami: analítica sin cookies, así que no hace falta banner de consentimiento.
