@@ -389,15 +389,16 @@ img { display: block; max-width: 100%; }
     margin-bottom: 32px !important;
   }
   p {
-    font-size: 15px !important;
-    line-height: 1.7 !important;
+    font-size: 17px !important;
+    line-height: 1.65 !important;
   }
 
   /* ── Form mobile ── */
   form { gap: 18px !important; }
   form input, form textarea {
-    padding: 14px !important;
-    font-size: 15px !important;
+    padding: 15px !important;
+    /* Nunca por debajo de 16px: iOS hace zoom al enfocar y se descoloca la página. */
+    font-size: 17px !important;
   }
   form > div[style] { gap: 14px !important; }
 }
