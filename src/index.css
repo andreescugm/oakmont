@@ -401,3 +401,10 @@ img { display: block; max-width: 100%; }
   }
   form > div[style] { gap: 14px !important; }
 }
+
+/* ── Barra superior en pantallas estrechas: la marca chocaba con el botón ── */
+@media (max-width: 560px) {
+  .nav-brand { font-size: 12px !important; letter-spacing: 2.4px !important; }
+  .nav-cta   { font-size: 7px !important; padding: 10px 13px !important; letter-spacing: 1.8px !important; }
+  .nav-precio { display: none; }
+}

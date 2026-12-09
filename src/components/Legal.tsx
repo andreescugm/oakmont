@@ -241,16 +241,10 @@ const STORAGE_ROWS: { key: string; tipo: string; duracion: string; finalidad: st
     finalidad: 'Recordar la preferencia de tema visual (modo claro u oscuro) elegida por el usuario.',
   },
   {
-    key: 'tl-exit-seen',
-    tipo: 'sessionStorage · propia · técnica',
-    duracion: 'Se elimina al cerrar la pestaña',
-    finalidad: 'Evitar que el aviso de salida se muestre más de una vez en la misma visita.',
-  },
-  {
-    key: 'tl-lead-score · tl-lead-actions',
+    key: 'ct-origen',
     tipo: 'sessionStorage · propia · funcional',
     duracion: 'Se elimina al cerrar la pestaña',
-    finalidad: 'Registrar qué secciones y demostraciones ha consultado el usuario durante la visita, para priorizar y contextualizar su solicitud si decide enviar el formulario de contacto.',
+    finalidad: 'Guardar de dónde llegó la visita (campaña o web de procedencia) para adjuntarlo a la solicitud si el usuario decide dejar su teléfono, y saber así qué canal funciona.',
   },
 ]
 
@@ -325,12 +319,15 @@ function Cookies() {
 
       <H3>Servicios de terceros</H3>
       <P>
+        Para medir las visitas utilizamos Umami, una herramienta de analítica que no
+        emplea cookies, no rastrea al usuario entre sitios web y no recoge datos que
+        permitan identificarlo. Por ese motivo no requiere consentimiento previo.
         La demostración del agente de voz solo se activa cuando el usuario pulsa
-        expresamente el botón correspondiente. En ese momento el proveedor de la
+        expresamente el botón correspondiente; en ese momento el proveedor de la
         tecnología de voz puede establecer su propio almacenamiento técnico para
-        mantener la sesión de la llamada. Del mismo modo, los enlaces a demostraciones
-        externas y a WhatsApp llevan al usuario a sitios de terceros con sus propias
-        políticas, ajenas al control de Andreescu Oakmont S.L.
+        mantener la sesión de la llamada. Los enlaces a WhatsApp y al calendario de
+        reservas llevan al usuario a sitios de terceros con sus propias políticas,
+        ajenas al control de Andreescu Oakmont S.L.
       </P>
 
       <H3>Cómo eliminar o bloquear este almacenamiento</H3>
