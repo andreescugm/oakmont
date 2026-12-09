@@ -7,7 +7,7 @@
 // Enlace público de Cal.com para la videollamada (ej:
 // 'https://cal.com/andreescu/contesta'). Acepta la URL entera: el componente
 // saca de ahí el origen y el enlace. Vacío = se muestra el aviso de respaldo.
-export const CAL_URL = ''
+export const CAL_URL = 'https://cal.com/contesta/agente'
 
 // WhatsApp Business con prefijo, solo dígitos (ej: '34600111222').
 // Vacío = el botón flotante no aparece.
