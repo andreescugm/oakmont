@@ -365,7 +365,7 @@ function Terminos() {
     <>
       <P>
         Los presentes Términos de Uso (en adelante, los "Términos") regulan el acceso y
-        la utilización del sitio web andreescuoakmont.com y de la marca Talos Lynx (en
+        la utilización del sitio web andreescuoakmont.com y del servicio Contesta (en
         adelante, "el Sitio"), titularidad de Andreescu Oakmont S.L., CIF B26996421,
         con domicilio en Talavera de la Reina (Toledo), España.
       </P>
@@ -489,7 +489,7 @@ function AvisoLegal() {
         de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE), se informa:
         Denominación social: Andreescu Oakmont S.L. · CIF: B26996421 · Domicilio social:
         Talavera de la Reina (Toledo), España · Email: ceo@andreescuoakmont.com ·
-        Talos Lynx es una marca comercial de Andreescu Oakmont S.L.
+        Contesta es un servicio de Andreescu Oakmont S.L.
       </P>
 
       <H3>Objeto y ámbito de aplicación</H3>

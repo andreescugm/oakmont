@@ -1,22 +1,22 @@
 import type { CSSProperties, ReactNode } from 'react'
 import Agenda from './Agenda'
+import Calculadora from './Calculadora'
+import Comparativa from './Comparativa'
+import Objeciones from './Objeciones'
 import VoiceDemo from './demos/VoiceDemo'
-import { WHATSAPP_NUMBER, PRECIO_MES, PRECIO_ALTA } from '../config'
+import { PRECIO_MES, PRECIO_ALTA } from '../config'
 import { track } from '../analytics'
+import imgNoche from '../assets/deliverable-tiempo.jpg'
+import imgSala from '../assets/deliverable-equipo.jpg'
 
-/* ── piezas compartidas ──────────────────────────────────────────────────
-   Cuerpo de texto en sans a 18px y peso 400 sobre color primario: esto se
-   lee en un móvil, al sol y con 55 años. El serif se queda para titulares
-   y citas, que es para lo que sirve.                                      */
+const WRAP: CSSProperties = { maxWidth: 1080, margin: '0 auto', padding: '0 clamp(22px,5vw,56px)' }
 
-const WRAP: CSSProperties = { maxWidth: 880, margin: '0 auto', padding: '0 clamp(22px,5vw,48px)' }
-
-function Seccion({ id, children, alt = false }: { id?: string; children: ReactNode; alt?: boolean }) {
+function Seccion({ id, children, tono = 'base' }: { id?: string; children: ReactNode; tono?: 'base' | 'surface' }) {
   return (
     <section id={id} style={{
-      background: alt ? 'var(--bg-surface)' : 'var(--bg-base)',
+      background: tono === 'surface' ? 'var(--bg-surface)' : 'var(--bg-base)',
       borderTop: '1px solid var(--border-subtle)',
-      padding: 'clamp(60px,8vh,96px) 0',
+      padding: 'clamp(64px,9vh,112px) 0',
     }}>
       <div style={WRAP}>{children}</div>
     </section>
@@ -26,7 +26,7 @@ function Seccion({ id, children, alt = false }: { id?: string; children: ReactNo
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
     <span style={{
-      fontFamily: 'var(--font-caps)', fontSize: 10, fontWeight: 600, letterSpacing: 2.4,
+      fontFamily: 'var(--font-caps)', fontSize: 11, fontWeight: 600, letterSpacing: 2.6,
       textTransform: 'uppercase', color: 'var(--copper)',
       display: 'inline-flex', alignItems: 'center', gap: 12, marginBottom: 18,
     }}>
@@ -36,280 +36,261 @@ function Eyebrow({ children }: { children: ReactNode }) {
   )
 }
 
-function H2({ children }: { children: ReactNode }) {
+function H2({ children, ancho = '20ch' }: { children: ReactNode; ancho?: string }) {
   return (
     <h2 style={{
-      fontFamily: 'var(--font-display)', fontSize: 'clamp(27px,4.8vw,44px)', fontWeight: 400,
-      lineHeight: 1.12, letterSpacing: '-0.02em', color: 'var(--text-primary)',
-      margin: '0 0 20px', maxWidth: '20ch',
+      fontFamily: 'var(--font-display)', fontSize: 'clamp(28px,4.8vw,46px)', fontWeight: 400,
+      lineHeight: 1.12, letterSpacing: '-0.022em', color: 'var(--text-primary)',
+      margin: '0 0 20px', maxWidth: ancho, textWrap: 'balance',
     }}>{children}</h2>
   )
 }
 
-function P({ children, fuerte = false }: { children: ReactNode; fuerte?: boolean }) {
+function P({ children, grande = false }: { children: ReactNode; grande?: boolean }) {
   return (
     <p style={{
       fontFamily: 'var(--font-sans)',
-      fontSize: fuerte ? 'clamp(18px,2.1vw,21px)' : 'clamp(16.5px,1.8vw,18px)',
-      fontWeight: 400, lineHeight: 1.65,
-      color: 'var(--text-primary)', margin: '0 0 16px', maxWidth: '56ch',
-    }}>{children}</p>
-  )
-}
-
-function Nota({ children }: { children: ReactNode }) {
-  return (
-    <p style={{
-      fontFamily: 'var(--font-sans)', fontSize: 15.5, fontWeight: 400, lineHeight: 1.6,
-      color: 'var(--text-secondary)', margin: '0 0 16px', maxWidth: '56ch',
+      fontSize: grande ? 'clamp(18px,2.1vw,21px)' : 'clamp(16.5px,1.8vw,18px)',
+      fontWeight: 400, lineHeight: 1.65, color: 'var(--text-primary)',
+      margin: '0 0 16px', maxWidth: '58ch',
     }}>{children}</p>
   )
 }
 
 const B = ({ children }: { children: ReactNode }) => (
-  <strong style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{children}</strong>
+  <strong style={{ fontWeight: 600 }}>{children}</strong>
 )
-
-/* ── página ──────────────────────────────────────────────────────────── */
 
 const irAAgenda = (e: React.MouseEvent) => {
   e.preventDefault()
   document.getElementById('agenda')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
-export default function Landing() {
-  const precio = `${PRECIO_ALTA} € de alta + ${PRECIO_MES} €/mes`
+/* ── una tarde cualquiera ───────────────────────────────────────────── */
 
+const TARDE: { hora: string; que: string }[] = [
+  { hora: '20:14', que: 'Suena tu teléfono. Estás en una obra, con un cliente delante o cenando.' },
+  { hora: '20:14', que: 'Cinco tonos y salta el buzón. Nadie deja mensaje en un buzón.' },
+  { hora: '20:16', que: 'Marca al siguiente de la lista.' },
+  { hora: '20:31', que: 'El siguiente le coge. No era mejor que tú. Estaba libre.' },
+]
+
+export default function Landing() {
   return (
     <>
-      {/* 01 · Promesa y captura */}
-      <section id="llamada" style={{
-        background: 'var(--bg-base)', padding: 'clamp(100px,13vh,142px) 0 clamp(52px,7vh,78px)',
-      }}>
-        <div style={WRAP}>
-          <Eyebrow>Contesta · Agente de llamadas 24/7</Eyebrow>
-
+      {/* Portada */}
+      <section id="inicio" style={{ position: 'relative', background: 'var(--bg-base)', overflow: 'hidden' }}>
+        <img
+          src={imgNoche}
+          alt="Un despacho a oscuras de noche, con un reloj de latón sobre la mesa"
+          loading="eager"
+          style={{
+            position: 'absolute', inset: 0, width: '100%', height: '100%',
+            objectFit: 'cover', objectPosition: 'center right', opacity: 0.5,
+          }}
+        />
+        <div aria-hidden style={{
+          position: 'absolute', inset: 0,
+          background: 'linear-gradient(100deg, var(--bg-base) 8%, rgba(9,11,20,0.82) 46%, rgba(9,11,20,0.45) 100%)',
+        }} />
+        <div style={{
+          ...WRAP, position: 'relative', zIndex: 1,
+          paddingTop: 'clamp(104px,15vh,150px)', paddingBottom: 'clamp(72px,11vh,116px)',
+        }}>
+          <Eyebrow>Contesta</Eyebrow>
           <h1 style={{
-            fontFamily: 'var(--font-display)', fontSize: 'clamp(33px,6.2vw,66px)', fontWeight: 400,
-            lineHeight: 1.05, letterSpacing: '-0.03em', color: 'var(--text-primary)',
-            margin: '0 0 22px', maxWidth: '15ch',
+            fontFamily: 'var(--font-display)', fontSize: 'clamp(38px,7vw,78px)', fontWeight: 400,
+            lineHeight: 1.03, letterSpacing: '-0.032em', color: 'var(--text-primary)',
+            margin: '0 0 22px', maxWidth: '13ch', textWrap: 'balance',
           }}>
-            Tu competencia no te gana por ser mejor.{' '}
-            <em style={{ fontStyle: 'italic', color: 'var(--copper)' }}>Te gana por coger el teléfono.</em>
+            El cliente llamó a las 20:14.{' '}
+            <em style={{ fontStyle: 'italic', color: 'var(--copper-soft)' }}>No estabas.</em>
           </h1>
-
-          <P fuerte>
-            Contestamos cada llamada y cada mensaje de tu negocio en menos de 60 segundos.
-            A cualquier hora. Con el nombre de tu empresa. Y te dejamos la cita agendada.
+          <P grande>
+            Contestamos cada llamada y cada mensaje de tu negocio en menos de 60 segundos,
+            a cualquier hora.
           </P>
-
-          <div style={{ margin: '30px 0 16px' }}>
-            <a href="#agenda" onClick={irAAgenda} style={{
-              display: 'inline-block',
-              fontFamily: 'var(--font-caps)', fontSize: 12, fontWeight: 600, letterSpacing: 2.4,
-              textTransform: 'uppercase', background: 'var(--copper)', color: '#fff',
-              padding: '19px 32px',
-            }}>
-              Elegir día y hora →
-            </a>
-            <p style={{
-              fontFamily: 'var(--font-sans)', fontSize: 15.5, lineHeight: 1.6,
-              color: 'var(--text-secondary)', margin: '14px 0 0', maxWidth: '46ch',
-            }}>
-              15 minutos por videollamada. Te enseño el agente funcionando con el nombre
-              de tu empresa. Sin presentación y sin compromiso.
-            </p>
-          </div>
-
-          <p
-            onMouseEnter={() => track('ve-precio')}
-            style={{
-              fontFamily: 'var(--font-caps)', fontSize: 10, fontWeight: 600, letterSpacing: 2,
-              textTransform: 'uppercase', color: 'var(--text-primary)', margin: 0,
-            }}
-          >
-            {precio} · Sin permanencia · Instalado en 72 h
-          </p>
+          <a href="#agenda" onClick={irAAgenda} className="cta-primaria" style={{
+            display: 'inline-block', marginTop: 12,
+            fontFamily: 'var(--font-caps)', fontSize: 13, fontWeight: 600, letterSpacing: 2.4,
+            textTransform: 'uppercase', background: 'var(--copper)', color: '#fff', padding: '20px 36px',
+          }}>
+            Agenda una auditoría
+          </a>
         </div>
       </section>
 
-      {/* 02 · Agitación */}
-      <Seccion alt>
-        <Eyebrow>Lo que te pasó este mes y no sabes</Eyebrow>
-        <H2>Son las 20:14 de un martes y tu teléfono suena cinco veces.</H2>
-
-        <P>
-          Alguien que necesita exactamente lo que tú haces acaba de marcar tu número.
-          Tú estás en una obra, cenando, o con otro cliente delante.
-        </P>
-        <P>
-          Cuelga. Marca el siguiente de la lista. <B>Ese no era mejor que tú. Solo estaba libre.</B>
-        </P>
-        <P>
-          Y aquí está lo que de verdad jode: tú no te enteras nunca. No llega ninguna factura
-          que ponga «este mes has perdido cuatro clientes por no coger el teléfono».
-          Solo notas que el mes ha ido flojo y no sabes muy bien por qué.
-        </P>
-        <P>
-          Ese cliente ya te había costado dinero. Lo pagaste en anuncios, en el portal de
-          presupuestos, o en quince años haciendo las cosas bien para que alguien te
-          recomendara. <B>Pagaste por que te llamara. Y no estabas.</B>
-        </P>
-      </Seccion>
-
-      {/* 03 · Call-out directo */}
-      <Seccion>
-        <Eyebrow>Hablo contigo</Eyebrow>
-        <H2>Esto es para ti si te suena algo de esto.</H2>
-        <ul style={{ listStyle: 'none', margin: '22px 0 20px', padding: 0, maxWidth: '54ch' }}>
-          {[
-            'Llevas tú la empresa y coges tú el teléfono.',
-            'Te llaman justo a las horas en las que te es imposible atender.',
-            'Has pagado por contactos y la mitad ya no te coge cuando devuelves la llamada.',
-            'Sabes que pierdes clientes, pero no sabrías decir cuántos.',
-          ].map(t => (
-            <li key={t} style={{
-              display: 'grid', gridTemplateColumns: '22px 1fr', gap: 12,
-              borderTop: '1px solid var(--border-subtle)', padding: '14px 0',
-              fontFamily: 'var(--font-sans)', fontSize: 'clamp(16.5px,1.8vw,18px)',
-              lineHeight: 1.55, color: 'var(--text-primary)',
-            }}>
-              <span style={{ color: 'var(--copper)', fontWeight: 700 }}>✓</span>
-              <span style={{ minWidth: 0 }}>{t}</span>
-            </li>
-          ))}
-        </ul>
-        <P fuerte>Si has dicho que sí a dos de las cuatro, sigue leyendo. Si no, cierra y no pierdas el rato.</P>
-      </Seccion>
-
-      {/* 04 · Demo */}
-      <Seccion alt>
-        <Eyebrow>Pruébalo tú ahora</Eyebrow>
-        <H2>No te lo cuento. Escúchalo.</H2>
-        <P>
-          Este es el mismo agente que instalaríamos en tu negocio, hablando aquí mismo.
-          Si lo quieres oír con el nombre de tu empresa, deja tu móvil y te llama él.
-        </P>
-        <div style={{ marginTop: 26 }} onClick={() => track('escucha-demo')}><VoiceDemo /></div>
-      </Seccion>
-
-      {/* 05 · Alcance */}
-      <Seccion>
-        <Eyebrow>Qué entra y qué no</Eyebrow>
-        <H2>Una cosa sola. No un catálogo.</H2>
+      {/* Franja de precio */}
+      <div style={{ background: 'var(--bg-surface)', borderTop: '1px solid var(--border-subtle)' }}>
         <div style={{
-          display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(255px,1fr))', gap: 16, marginTop: 24,
+          ...WRAP, display: 'flex', flexWrap: 'wrap', gap: '10px 40px',
+          paddingTop: 20, paddingBottom: 20,
+          fontFamily: 'var(--font-sans)', fontSize: 15.5, color: 'var(--text-secondary)',
         }}>
-          {([
-            ['Incluido', 'var(--text-primary)', [
-              'Un número que contesta por voz 24/7, con el nombre de tu empresa',
-              'WhatsApp y formularios contestados en menos de 60 segundos',
-              'La cita cualificada y metida en tu calendario',
-              'El resumen de cada conversación en tu móvil',
-              'Seguimiento automático a quien no te contesta',
-              'Panel mensual: cuántos entraron, cuántos se contestaron, cuántas citas',
-              'Funcionando en 72 horas',
-            ]],
-            ['Fuera', 'var(--copper)', [
-              'Páginas web',
-              'SEO, anuncios, redes sociales, branding',
-              'Llamar en frío por ti',
-              'Integraciones a medida con tu programa de gestión',
-              'Presupuestar tus trabajos',
-              'Nada «personalizado»: esto es una configuración, no un proyecto',
-            ]],
-          ] as const).map(([titulo, color, items]) => (
-            <div key={titulo} style={{
-              background: 'var(--bg-surface)', border: '1px solid var(--border-soft)', padding: '22px 24px',
+          <span><B>{PRECIO_ALTA} €</B> de alta</span>
+          <span><B>{PRECIO_MES} €</B> al mes</span>
+          <span>Sin permanencia</span>
+          <span>Funcionando en 72 horas</span>
+        </div>
+      </div>
+
+      {/* Una tarde cualquiera */}
+      <Seccion>
+        <H2 ancho="17ch">Lo que pasó el martes mientras trabajabas.</H2>
+        <div style={{ marginTop: 34, maxWidth: 760 }}>
+          {TARDE.map((t, i) => (
+            <div key={i} style={{
+              display: 'grid', gridTemplateColumns: 'minmax(68px,84px) 1fr', gap: 'clamp(16px,3vw,32px)',
+              padding: '20px 0', borderTop: '1px solid var(--border-subtle)', alignItems: 'baseline',
             }}>
+              <span style={{
+                fontFamily: 'var(--font-sans)', fontSize: 'clamp(17px,2.4vw,22px)', fontWeight: 500,
+                color: i === TARDE.length - 1 ? 'var(--copper-soft)' : 'var(--text-muted)',
+                fontVariantNumeric: 'tabular-nums',
+              }}>{t.hora}</span>
+              <span style={{
+                fontFamily: 'var(--font-sans)', fontSize: 'clamp(16.5px,1.9vw,19px)', lineHeight: 1.55,
+                color: i === TARDE.length - 1 ? 'var(--text-primary)' : 'var(--text-secondary)',
+                minWidth: 0,
+              }}>{t.que}</span>
+            </div>
+          ))}
+        </div>
+        <div style={{ marginTop: 34 }}>
+          <P>
+            Y lo peor es que no te enteras nunca. No llega ninguna factura que ponga
+            «este mes has perdido cuatro clientes por no coger el teléfono». Solo notas que el mes
+            ha ido flojo y no sabes muy bien por qué.
+          </P>
+          <P>
+            Ese cliente ya te había costado dinero: en anuncios, en el portal de presupuestos o en
+            quince años haciendo las cosas bien para que alguien te recomendara. <B>Pagaste por que te
+            llamara y no estabas.</B>
+          </P>
+        </div>
+      </Seccion>
+
+      {/* Calculadora */}
+      <Seccion tono="surface">
+        <Eyebrow>Tu cuenta</Eyebrow>
+        <H2 ancho="19ch">Pon tus números y mira cuánto se te va.</H2>
+        <div style={{ marginTop: 34 }}>
+          <Calculadora />
+        </div>
+      </Seccion>
+
+      {/* Cómo funciona */}
+      <Seccion>
+        <H2 ancho="16ch">Qué pasa cuando alguien te llama.</H2>
+        <div style={{
+          display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(230px,1fr))',
+          gap: 'clamp(20px,3vw,40px)', marginTop: 38,
+        }}>
+          {[
+            ['En 5 tonos', 'Si no lo coges tú, la llamada pasa al agente en lugar de morir en el buzón. Tu número no cambia.'],
+            ['En 60 segundos', 'Contesta con el nombre de tu empresa, escucha qué necesita y resuelve lo que está en su guion.'],
+            ['Antes de colgar', 'Deja la cita en tu calendario y te manda el resumen al móvil. Tú llamas cuando puedes atender.'],
+          ].map(([t, d]) => (
+            <div key={t} style={{ borderTop: '2px solid var(--copper)', paddingTop: 18 }}>
               <h3 style={{
-                fontFamily: 'var(--font-caps)', fontSize: 10, fontWeight: 600, letterSpacing: 2.2,
-                textTransform: 'uppercase', color, margin: '0 0 15px',
-              }}>{titulo}</h3>
-              <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-                {items.map(t => (
-                  <li key={t} style={{
-                    fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 400, lineHeight: 1.55,
-                    color: titulo === 'Fuera' ? 'var(--text-secondary)' : 'var(--text-primary)',
-                    marginBottom: 11, paddingLeft: 16, position: 'relative',
-                  }}>
-                    <span style={{ position: 'absolute', left: 0, color: 'var(--copper)' }}>·</span>{t}
-                  </li>
-                ))}
-              </ul>
+                fontFamily: 'var(--font-sans)', fontSize: 17, fontWeight: 600,
+                color: 'var(--text-primary)', margin: '0 0 10px',
+              }}>{t}</h3>
+              <p style={{
+                fontFamily: 'var(--font-sans)', fontSize: 16, lineHeight: 1.6,
+                color: 'var(--text-secondary)', margin: 0,
+              }}>{d}</p>
             </div>
           ))}
         </div>
       </Seccion>
 
-      {/* 06 · Precio, el porqué, y la garantía */}
-      <Seccion alt>
-        <Eyebrow>Precio</Eyebrow>
-        <H2>{precio}</H2>
-        <P fuerte>Sin permanencia. Sin presupuesto a medida. El mismo precio para todos, y lo lees aquí sin tener que pedirlo.</P>
+      {/* Demo */}
+      <Seccion tono="surface">
+        <H2 ancho="14ch">No te lo cuento. Escúchalo.</H2>
         <P>
-          <B>¿Por qué 390 y no 1.500 como una agencia?</B> Porque no te hago la web, ni el SEO,
-          ni las redes, ni te mando un informe. Hago una cosa sola. Por eso puedo hacerla
-          barata y hacerla bien.
+          Es el mismo agente que instalaríamos en tu negocio, hablando aquí mismo. Si lo quieres oír
+          con el nombre de tu empresa, eso es lo que hacemos en la videollamada.
         </P>
-
-        <div style={{ borderLeft: '3px solid var(--copper)', paddingLeft: 20, margin: '28px 0 0', maxWidth: '52ch' }}>
-          <p style={{
-            fontFamily: 'var(--font-serif)', fontSize: 'clamp(19px,2.3vw,24px)', fontStyle: 'italic',
-            fontWeight: 400, lineHeight: 1.45, color: 'var(--text-primary)', margin: '0 0 12px',
-          }}>
-            «Contestamos cada contacto en menos de 60 segundos, las 24 horas.
-            Si uno solo se queda sin contestar, ese mes no lo pagas.»
-          </p>
-          <Nota>
-            Lo cumple el sistema, no mi buena voluntad, y lo compruebas tú en el panel.
-            Lo que no te garantizo son ventas: tu precio y tu trato con el cliente no son cosa mía.
-          </Nota>
+        <div style={{ marginTop: 28 }} onClick={() => track('escucha-demo')}>
+          <VoiceDemo />
         </div>
       </Seccion>
 
-      {/* 07 · Agenda */}
-      <Seccion id="agenda">
-        <Eyebrow>Agenda</Eyebrow>
-        <H2>Elige tú el día y la hora.</H2>
-        <P>
-          Quince minutos por videollamada, conmigo. Te enseño el agente funcionando con el
-          nombre de tu empresa, en directo, y tú decides.
-        </P>
-        <P>
-          <B>Si veo que no te encaja, te lo digo yo</B> y nos ahorramos el tiempo los dos.
-          No tengo comercial ni te va a llamar nadie a insistir.
-        </P>
-        <Nota>Antes de la llamada te escribo por WhatsApp para confirmar que sigue en pie.</Nota>
+      {/* Comparativa */}
+      <Seccion>
+        <H2 ancho="18ch">Las tres opciones que tienes.</H2>
+        <div style={{ marginTop: 34 }}>
+          <Comparativa />
+        </div>
+      </Seccion>
 
-        <div style={{ marginTop: 26 }}>
+      {/* Precio y garantía, sobre imagen */}
+      <section style={{ position: 'relative', overflow: 'hidden', borderTop: '1px solid var(--border-subtle)' }}>
+        <img
+          src={imgSala}
+          alt="Una sala de juntas en penumbra con documentos sobre la mesa"
+          loading="lazy"
+          style={{
+            position: 'absolute', inset: 0, width: '100%', height: '100%',
+            objectFit: 'cover', opacity: 0.4,
+          }}
+        />
+        <div aria-hidden style={{
+          position: 'absolute', inset: 0,
+          background: 'linear-gradient(80deg, var(--bg-base) 10%, rgba(9,11,20,0.86) 55%, rgba(9,11,20,0.5) 100%)',
+        }} />
+        <div style={{ ...WRAP, position: 'relative', zIndex: 1, paddingTop: 'clamp(64px,9vh,112px)', paddingBottom: 'clamp(64px,9vh,112px)' }}>
+          <H2 ancho="15ch">{PRECIO_ALTA} € de alta y {PRECIO_MES} € al mes.</H2>
+          <P grande>
+            El mismo precio para todos y lo lees aquí sin tener que pedirlo. Sin permanencia y sin
+            presupuesto a medida.
+          </P>
+          <div style={{
+            borderLeft: '3px solid var(--copper)', paddingLeft: 22, marginTop: 30, maxWidth: '52ch',
+          }}>
+            <p style={{
+              fontFamily: 'var(--font-serif)', fontSize: 'clamp(20px,2.4vw,26px)', fontStyle: 'italic',
+              fontWeight: 400, lineHeight: 1.45, color: 'var(--text-primary)', margin: '0 0 14px',
+            }}>
+              «Contestamos cada contacto en menos de 60 segundos, las 24 horas. Si uno solo se queda
+              sin contestar, ese mes no lo pagas.»
+            </p>
+            <p style={{
+              fontFamily: 'var(--font-sans)', fontSize: 15.5, lineHeight: 1.65,
+              color: 'var(--text-secondary)', margin: 0,
+            }}>
+              Lo cumple el sistema, no mi buena voluntad, y lo compruebas en tu panel. Lo que no te
+              garantizo son ventas: tu precio y tu trato con el cliente no son cosa mía.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Objeciones */}
+      <Seccion tono="surface">
+        <H2 ancho="16ch">Lo que me preguntan antes de decir que sí.</H2>
+        <div style={{ marginTop: 30 }}>
+          <Objeciones />
+        </div>
+      </Seccion>
+
+      {/* Agenda */}
+      <Seccion id="agenda">
+        <Eyebrow>Siguiente paso</Eyebrow>
+        <H2 ancho="15ch">Quince minutos y lo ves funcionando.</H2>
+        <div style={{ marginTop: 30 }}>
           <Agenda />
         </div>
-
-        {WHATSAPP_NUMBER && (
-          <div style={{ marginTop: 24, borderTop: '1px solid var(--border-subtle)', paddingTop: 20 }}>
-            <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer"
-              onClick={() => track('abre-whatsapp')}
-              style={{
-                fontFamily: 'var(--font-caps)', fontSize: 10, fontWeight: 600, letterSpacing: 2,
-                textTransform: 'uppercase', color: 'var(--text-primary)',
-                borderBottom: '2px solid var(--copper)', paddingBottom: 3,
-              }}>
-              ¿Prefieres escribirme antes? WhatsApp →
-            </a>
-          </div>
-        )}
-
         <div style={{
-          marginTop: 38, paddingTop: 22, borderTop: '1px solid var(--border-mid)', maxWidth: '56ch',
+          marginTop: 40, paddingTop: 24, borderTop: '1px solid var(--border-mid)', maxWidth: '58ch',
         }}>
           <p style={{
-            fontFamily: 'var(--font-sans)', fontSize: 'clamp(16.5px,1.8vw,18px)', fontWeight: 400,
-            lineHeight: 1.65, color: 'var(--text-primary)', margin: 0,
+            fontFamily: 'var(--font-sans)', fontSize: 'clamp(16.5px,1.8vw,18px)', lineHeight: 1.65,
+            color: 'var(--text-primary)', margin: 0,
           }}>
-            <B>P.D.</B> — Mientras lees esto, puede estar sonando tu teléfono. Si no lo coges tú,
-            no lo coge nadie, y ese cliente no va a volver a llamar. Eso es exactamente lo que
-            vengo a arreglar, y cuesta {PRECIO_MES} € al mes.
+            <B>P.D.</B> Mientras lees esto puede estar sonando tu teléfono. Si no lo coges tú no lo
+            coge nadie, y ese cliente no va a volver a llamar.
           </p>
         </div>
       </Seccion>

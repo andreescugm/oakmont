@@ -18,7 +18,7 @@ type Theme = 'dark' | 'light'
 
 export default function App() {
   const [theme, setTheme] = useState<Theme>(() => {
-    try { return (localStorage.getItem('ao-theme') as Theme) || 'light' } catch { return 'light' }
+    try { return (localStorage.getItem('ao-theme') as Theme) || 'dark' } catch { return 'dark' }
   })
   const [scrollY, setScrollY] = useState(0)
   const [legal, setLegal] = useState<LegalPage | null>(null)

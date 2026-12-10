@@ -95,7 +95,7 @@ function VapiCall() {
         fontFamily: 'var(--font-caps)', fontSize: 8, fontWeight: 600,
         letterSpacing: 2.5, textTransform: 'uppercase', color: 'var(--copper-soft)',
       }}>
-        <span>📞 Habla con nuestra IA · Voz real · En directo</span>
+        <span>Habla con el agente. Voz real, en directo.</span>
         {state === 'live' && <span style={{ color: 'var(--teal)' }}>● {mmss}</span>}
       </div>
 
@@ -112,7 +112,7 @@ function VapiCall() {
           boxShadow: state === 'live' ? '0 0 34px rgba(60,170,160,0.35)' : 'none',
           animation: state === 'connecting' ? 'ringPulse 1.1s ease-in-out infinite' : 'none',
         }}>
-          {state === 'live' ? '🎙️' : '📞'}
+          {state === 'live' ? 'EN LLAMADA' : 'LLAMAR'}
         </div>
 
         <p style={{
@@ -121,7 +121,7 @@ function VapiCall() {
         }}>
           {state === 'idle' && 'Cuando un cliente llama a tu negocio a las 21:40, ¿quién contesta? Aquí contesta nuestra IA. Habla con ella.'}
           {state === 'connecting' && 'Conectando con la IA…'}
-          {state === 'live' && 'En llamada. Pregúntale lo que quieras — precios, citas, o si es humana.'}
+          {state === 'live' && 'En llamada. Pregúntale lo que quieras: precios, citas, o si es humana.'}
         </p>
 
         <button onClick={toggle} style={{
@@ -147,7 +147,7 @@ function VapiCall() {
         padding: '10px 18px', borderTop: '1px solid var(--border-subtle)',
         fontFamily: 'var(--font-sans)', fontSize: 11, color: 'var(--text-muted)', textAlign: 'center',
       }}>
-        Conversación libre — micrófono necesario. Esta misma voz puede coger tu teléfono.
+        Conversación libre. Necesita micrófono. Esta misma voz puede coger tu teléfono.
       </div>
     </div>
   )
@@ -165,7 +165,7 @@ function VapiNewTab() {
         fontFamily: 'var(--font-caps)', fontSize: 8, fontWeight: 600,
         letterSpacing: 2.5, textTransform: 'uppercase', color: 'var(--copper-soft)',
       }}>
-        📞 Habla con nuestra IA · Voz real · En directo
+        Habla con el agente. Voz real, en directo.
       </div>
       <div style={{
         flex: 1, display: 'flex', flexDirection: 'column',
@@ -191,7 +191,7 @@ function VapiNewTab() {
         padding: '10px 18px', borderTop: '1px solid var(--border-subtle)',
         fontFamily: 'var(--font-sans)', fontSize: 11, color: 'var(--text-muted)', textAlign: 'center',
       }}>
-        Conversación libre — micrófono necesario. Esta misma voz puede coger tu teléfono.
+        Conversación libre. Necesita micrófono. Esta misma voz puede coger tu teléfono.
       </div>
     </div>
   )
@@ -341,7 +341,7 @@ function VoiceSim() {
         fontFamily: 'var(--font-caps)', fontSize: 8, fontWeight: 600,
         letterSpacing: 2.5, textTransform: 'uppercase', color: 'var(--copper-soft)',
       }}>
-        <span>📞 Centralita Talos Lynx · Aria</span>
+        <span>Agente de Contesta</span>
         {state === 'live' && <span style={{ color: 'var(--teal)' }}>● {mmss}</span>}
       </div>
 
@@ -361,7 +361,7 @@ function VoiceSim() {
             Simular llamada →
           </button>
           <span style={{ fontFamily: 'var(--font-sans)', fontSize: 11, color: 'var(--text-muted)' }}>
-            Con sonido — y si tu navegador lo permite, puedes hablarle con el micrófono
+            Con sonido. Si tu navegador lo permite, puedes hablarle por el micrófono
           </span>
         </div>
       )}
@@ -372,7 +372,7 @@ function VoiceSim() {
             width: 74, height: 74, borderRadius: '50%',
             border: '1px solid var(--copper)', display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontSize: 28, animation: 'ringPulse 1.1s ease-in-out infinite',
-          }}>📞</div>
+          }}>&#9679;</div>
           <span style={{ fontFamily: 'var(--font-caps)', fontSize: 9, letterSpacing: 3, textTransform: 'uppercase', color: 'var(--text-secondary)' }}>
             Llamando a la oficina…
           </span>
@@ -401,7 +401,7 @@ function VoiceSim() {
             ))}
             {state === 'ended' && (
               <div style={{ textAlign: 'center', fontFamily: 'var(--font-caps)', fontSize: 8, letterSpacing: 2.5, textTransform: 'uppercase', color: 'var(--text-muted)', paddingTop: 12 }}>
-                — Llamada finalizada · Esto mismo, en tu número, en menos de 30 días —
+                Llamada finalizada. Esto mismo, en tu número, en 72 horas.
               </div>
             )}
           </div>

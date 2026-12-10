@@ -409,3 +409,36 @@ img { display: block; max-width: 100%; }
   .nav-cta   { font-size: 7px !important; padding: 10px 13px !important; letter-spacing: 1.8px !important; }
   .nav-precio { display: none; }
 }
+
+/* ── Contesta: controles de la calculadora y de la agenda ── */
+.dial {
+  -webkit-appearance: none; appearance: none;
+  height: 3px; border-radius: 2px; background: var(--border-mid); outline: none;
+}
+.dial::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--copper); border: 3px solid var(--bg-base);
+  cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+}
+.dial::-moz-range-thumb {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--copper); border: 3px solid var(--bg-base); cursor: pointer;
+}
+.dial:focus-visible { outline: 2px solid var(--copper-soft); outline-offset: 6px; }
+
+.hueco:hover { border-color: var(--copper) !important; color: var(--copper-soft) !important; }
+.cta-primaria { transition: background 0.2s ease, transform 0.12s ease; }
+.cta-primaria:hover { background: #a86830 !important; }
+.cta-primaria:active { transform: translateY(1px); }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--copper-soft); outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
