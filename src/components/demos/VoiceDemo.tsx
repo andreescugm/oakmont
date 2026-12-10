@@ -10,7 +10,7 @@ const Vapi = ((VapiModule.default as unknown as { default?: VapiCtor }).default 
 // Lo primero que oye quien llama: quién es, que es una IA y que se graba (AI Act art. 50).
 const SALUDO = 'Hola, has llamado a la demo de Contesta. Soy Aria, un agente de inteligencia artificial, y esta llamada se graba para mejorar el servicio. ¿En qué te puedo ayudar?'
 
-const PRUEBA = ['Pide una cita para el jueves', 'Pregunta cuánto cuesta', 'Pregúntale si es una persona', 'Pide hablar con alguien']
+const PRUEBA = ['Pide una cita para el jueves', 'Pregunta cuánto cuesta', 'Pregunta si tenéis hueco esta semana', 'Pide que te llame el encargado']
 
 type Estado = 'idle' | 'connecting' | 'live'
 

@@ -1,5 +1,11 @@
 import type { Escenario } from './tipos'
 
+/** Cuota mensual a TIN 7,99 %, redondeada al euro. Misma fórmula que la web de la demo. */
+const cuota = (capital: number, meses: number) => {
+  const r = 0.0799 / 12
+  return Math.round(capital * r / (1 - Math.pow(1 + r, -meses)))
+}
+
 /* Negocios ficticios. Cualquier parecido con uno real es casualidad,
    y la página lo dice junto a cada demo. */
 
@@ -9,14 +15,14 @@ export const RESTAURANTE: Escenario = {
   sector: 'Restaurante',
   iniciales: 'CL',
   inicio: 'hola',
-  guion: ['Reservar mesa', '4 personas', 'Este sábado', '21:30', 'Marta', '611 204 873'],
+  guion: ['Quiero reservar mesa', 'Somos 4', 'Este sábado', '21:30', 'Marta', '611 204 873'],
   nodos: {
     hola: {
       bot: () => ['Hola, soy el asistente de Casa Lumbre. ¿En qué te ayudo?'],
       opciones: [
-        { label: 'Ver la carta', next: 'carta', claves: ['carta', 'menu', 'menú', 'comer', 'platos'] },
-        { label: 'Horarios', next: 'horarios', claves: ['horario', 'abrís', 'abris', 'hora', 'abierto'] },
-        { label: 'Reservar mesa', next: 'personas', claves: ['reserv', 'mesa', 'cenar', 'comida'] },
+        { label: '¿Qué tenéis de carta?', next: 'carta', claves: ['carta', 'menu', 'menú', 'comer', 'platos'] },
+        { label: '¿A qué hora abrís?', next: 'horarios', claves: ['horario', 'abrís', 'abris', 'hora', 'abierto'] },
+        { label: 'Quiero reservar mesa', next: 'personas', claves: ['reserv', 'mesa', 'cenar', 'comida'] },
       ],
     },
     carta: {
@@ -26,23 +32,23 @@ export const RESTAURANTE: Escenario = {
         '¿Te reservo mesa?',
       ],
       opciones: [
-        { label: 'Reservar mesa', next: 'personas', claves: ['si', 'sí', 'reserv', 'vale'] },
-        { label: 'Horarios', next: 'horarios', claves: ['horario', 'hora'] },
+        { label: 'Sí, resérvame', next: 'personas', claves: ['si', 'sí', 'reserv', 'vale'] },
+        { label: '¿A qué hora abrís?', next: 'horarios', claves: ['horario', 'hora'] },
       ],
     },
     horarios: {
       bot: () => ['Abrimos de martes a domingo, de 13:00 a 16:00 y de 20:30 a 23:30. Los lunes cerramos.'],
       opciones: [
-        { label: 'Reservar mesa', next: 'personas', claves: ['reserv', 'mesa', 'si', 'sí'] },
-        { label: 'Ver la carta', next: 'carta', claves: ['carta', 'menu', 'menú'] },
+        { label: 'Quiero reservar mesa', next: 'personas', claves: ['reserv', 'mesa', 'si', 'sí'] },
+        { label: '¿Qué tenéis de carta?', next: 'carta', claves: ['carta', 'menu', 'menú'] },
       ],
     },
     personas: {
       bot: () => ['Perfecto. ¿Para cuántas personas?'],
       opciones: [
-        { label: '2 personas', next: 'dia', set: { personas: '2' }, claves: ['2', 'dos'] },
-        { label: '4 personas', next: 'dia', set: { personas: '4' }, claves: ['4', 'cuatro'] },
-        { label: '6 personas', next: 'dia', set: { personas: '6' }, claves: ['6', 'seis'] },
+        { label: 'Somos 2', next: 'dia', set: { personas: '2' }, claves: ['2', 'dos'] },
+        { label: 'Somos 4', next: 'dia', set: { personas: '4' }, claves: ['4', 'cuatro'] },
+        { label: 'Somos 6', next: 'dia', set: { personas: '6' }, claves: ['6', 'seis'] },
       ],
     },
     dia: {
@@ -99,68 +105,68 @@ export const CONCESIONARIO: Escenario = {
   sector: 'Concesionario',
   iniciales: 'AM',
   inicio: 'hola',
-  guion: ['SUV familiar', 'Financiación', 'Pedir una prueba', 'Sábado por la mañana', 'Javier', '622 918 400'],
+  guion: ['Un SUV para la familia', '¿Cuánto pagaría al mes?', 'Quiero probarlo', 'Sábado por la mañana', 'Javier', '622 918 400'],
   nodos: {
     hola: {
-      bot: () => ['Hola, soy el asistente de Albar Motor. ¿Buscas algún tipo de coche?'],
+      bot: () => ['Hola, soy el asistente de Albar Motor. ¿Qué coche estás buscando?'],
       opciones: [
-        { label: 'SUV familiar', next: 'suv', set: { coche: 'SUV híbrido familiar' }, claves: ['suv', 'familiar', 'grande', 'todoterreno'] },
-        { label: 'Compacto', next: 'compacto', set: { coche: 'Compacto gasolina' }, claves: ['compacto', 'pequeño', 'ciudad', 'utilitario'] },
-        { label: 'Eléctrico', next: 'electrico', set: { coche: 'Eléctrico urbano' }, claves: ['electrico', 'eléctrico', 'enchufable'] },
+        { label: 'Un SUV para la familia', next: 'suv', set: { coche: 'Honda CR-V 1.6 i-DTEC (2016)', precio: '16900' }, claves: ['suv', 'familiar', 'grande', 'todoterreno'] },
+        { label: 'Algo pequeño para ciudad', next: 'compacto', set: { coche: 'Volkswagen Polo 1.2 TSI (2017)', precio: '11400' }, claves: ['compacto', 'pequeño', 'ciudad', 'utilitario'] },
+        { label: 'Un eléctrico', next: 'electrico', set: { coche: 'Tesla Model 3 Gran Autonomía (2021)', precio: '27900' }, claves: ['electrico', 'eléctrico', 'enchufable'] },
       ],
     },
     suv: {
       bot: () => [
         'Te enseño el que más se está moviendo:',
-        'SUV híbrido · 2024 · 18.400 km\nCambio automático, 5 plazas, garantía 24 meses\n26.900 €',
-        '¿Qué te interesa saber?',
+        'Honda CR-V Elegance · 2016 · 96.000 km\nDiésel, 5 plazas, garantía 24 meses\n16.900 €',
+        '¿Qué quieres saber de él?',
       ],
       opciones: [
-        { label: 'Financiación', next: 'financiacion', set: { interes: 'financiación' }, claves: ['financ', 'cuota', 'mes', 'plazos', 'pagar'] },
-        { label: 'Disponibilidad', next: 'disponible', set: { interes: 'disponibilidad' }, claves: ['dispon', 'stock', 'ver', 'cuando'] },
-        { label: 'Pedir una prueba', next: 'prueba', claves: ['prueba', 'probar', 'conducir'] },
+        { label: '¿Cuánto pagaría al mes?', next: 'financiacion', set: { interes: 'financiación' }, claves: ['financ', 'cuota', 'mes', 'plazos', 'pagar'] },
+        { label: '¿Lo tenéis ya para verlo?', next: 'disponible', set: { interes: 'disponibilidad' }, claves: ['dispon', 'stock', 'ver', 'cuando'] },
+        { label: 'Quiero probarlo', next: 'prueba', claves: ['prueba', 'probar', 'conducir'] },
       ],
     },
     compacto: {
       bot: () => [
         'Tengo uno que encaja muy bien en ciudad:',
-        'Compacto gasolina · 2023 · 21.000 km\nManual, etiqueta C, garantía 24 meses\n15.700 €',
-        '¿Qué te interesa saber?',
+        'Volkswagen Polo Advance · 2017 · 72.000 km\nGasolina, etiqueta C, garantía 24 meses\n11.400 €',
+        '¿Qué quieres saber de él?',
       ],
       opciones: [
-        { label: 'Financiación', next: 'financiacion', set: { interes: 'financiación' }, claves: ['financ', 'cuota', 'mes', 'plazos'] },
-        { label: 'Pedir una prueba', next: 'prueba', claves: ['prueba', 'probar'] },
+        { label: '¿Cuánto pagaría al mes?', next: 'financiacion', set: { interes: 'financiación' }, claves: ['financ', 'cuota', 'mes', 'plazos'] },
+        { label: 'Quiero probarlo', next: 'prueba', claves: ['prueba', 'probar'] },
       ],
     },
     electrico: {
       bot: () => [
         'Este es el que más preguntan:',
-        'Eléctrico urbano · 2024 · 9.800 km\n320 km de autonomía, etiqueta CERO\n24.300 €',
-        '¿Qué te interesa saber?',
+        'Tesla Model 3 Gran Autonomía · 2021 · 38.000 km\n614 km de autonomía WLTP, etiqueta CERO\n27.900 €',
+        '¿Qué quieres saber de él?',
       ],
       opciones: [
-        { label: 'Financiación', next: 'financiacion', set: { interes: 'financiación' }, claves: ['financ', 'cuota', 'mes'] },
-        { label: 'Pedir una prueba', next: 'prueba', claves: ['prueba', 'probar'] },
+        { label: '¿Cuánto pagaría al mes?', next: 'financiacion', set: { interes: 'financiación' }, claves: ['financ', 'cuota', 'mes'] },
+        { label: 'Quiero probarlo', next: 'prueba', claves: ['prueba', 'probar'] },
       ],
     },
     financiacion: {
-      bot: () => [
-        'Con 5.000 € de entrada, la cuota orientativa sale por unos 340 € al mes a 72 meses.',
-        'Es una simulación: la cuota real te la confirma un asesor según tu caso. ¿Quieres verlo en persona?',
+      bot: d => [
+        `Con 3.000 € de entrada te sale por unos ${cuota(Number(d.precio ?? 16900) - 3000, 72)} € al mes a 72 meses (TIN 7,99 %).`,
+        'Es una simulación: la cuota final te la confirma un asesor según tu caso. ¿Quieres verlo en persona?',
       ],
       opciones: [
-        { label: 'Pedir una prueba', next: 'prueba', claves: ['si', 'sí', 'prueba', 'ver', 'vale'] },
-        { label: 'Disponibilidad', next: 'disponible', set: { interes: 'financiación y disponibilidad' }, claves: ['dispon'] },
+        { label: 'Quiero probarlo', next: 'prueba', claves: ['si', 'sí', 'prueba', 'ver', 'vale'] },
+        { label: '¿Lo tenéis ya para verlo?', next: 'disponible', set: { interes: 'financiación y disponibilidad' }, claves: ['dispon'] },
       ],
     },
     disponible: {
       bot: () => ['Está en exposición y lo puedes ver esta misma semana. ¿Te reservo una prueba?'],
       opciones: [
-        { label: 'Pedir una prueba', next: 'prueba', claves: ['si', 'sí', 'prueba', 'vale'] },
+        { label: 'Quiero probarlo', next: 'prueba', claves: ['si', 'sí', 'prueba', 'vale'] },
       ],
     },
     prueba: {
-      bot: () => ['¿Cuándo te viene mejor pasar?'],
+      bot: () => ['¿Cuándo te viene mejor pasar a probarlo?'],
       opciones: [
         { label: 'Jueves por la tarde', next: 'nombre', set: { prueba: 'jueves por la tarde' }, claves: ['jueves'] },
         { label: 'Sábado por la mañana', next: 'nombre', set: { prueba: 'sábado por la mañana' }, claves: ['sabado', 'sábado'] },

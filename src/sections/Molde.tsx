@@ -11,7 +11,7 @@ const RAZONES = [
 
 export default function Molde() {
   return (
-    <Seccion id="molde" tono="surface">
+    <Seccion id="molde">
       <Revela>
         <H2 ancho="20ch">Nos hicieron creer que lo bueno tenía que ser caro. No es verdad.</H2>
         <Lead>Una agencia cobra más porque tiene más gastos, no porque haga mejor tu web. Esto es lo que hacemos distinto para cobrar menos sin hacerlo peor.</Lead>

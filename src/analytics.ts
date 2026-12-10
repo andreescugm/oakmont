@@ -13,6 +13,10 @@ export type Evento =
   | 'abre-agenda'    // llega al calendario
   | 'agenda-llamada' // reserva confirmada en Cal
   | 'abre-whatsapp'
+  | 've-seccion'     // una sección entra en pantalla (retención)
+  | 'termina-demo'   // un chat de demo llega al final
+  | 'cta-tras-demo'  // botón justo después de las demos
+  | 'abre-portfolio' // abre una web del portfolio
 
 export interface Origen {
   utm: Record<string, string>

@@ -17,28 +17,28 @@ export default function Hero() {
           <p style={{
             fontFamily: 'var(--font-sans)', fontSize: 14.5, fontWeight: 600,
             color: 'var(--accent-text)', margin: '0 0 22px',
-          }}>Webs, chatbots y agentes de voz para pymes</p>
+          }}>Para negocios que viven de que les llamen y les escriban</p>
 
           <h1 style={{
             fontFamily: 'var(--font-display)', fontSize: 'clamp(38px,5.6vw,70px)', fontWeight: 400,
             lineHeight: 1.06, letterSpacing: '-0.03em', color: 'var(--text-primary)',
-            margin: '0 0 24px', maxWidth: '14ch', textWrap: 'balance', paddingBottom: 4,
+            margin: '0 0 24px', maxWidth: '15ch', textWrap: 'balance', paddingBottom: 4,
           }}>
-            Nos hicieron creer que lo bueno{' '}
-            <em style={{ fontStyle: 'italic', color: 'var(--accent-text)' }}>tenía que ser caro.</em>
+            Esta semana alguien quiso comprarte.{' '}
+            <em style={{ fontStyle: 'italic', color: 'var(--accent-text)' }}>Y acabó comprándole a otro.</em>
           </h1>
 
           <p style={{
             fontFamily: 'var(--font-sans)', fontSize: 'clamp(17.5px,2vw,20px)', lineHeight: 1.6,
             color: 'var(--text-secondary)', margin: '0 0 34px', maxWidth: '40ch',
           }}>
-            Webs, chatbots y agentes de voz con nivel de agencia, a precio de autónomo.
-            Pruébalos aquí antes de hablar con nadie.
+            No porque fuera mejor que tú, sino porque le contestó antes. Hoy gana quien
+            responde primero, y eso tiene arreglo.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             <a href="#cierre" onClick={irA('cierre')} className="btn btn-prim">Pide tu auditoría gratis</a>
-            <a href="#demos" onClick={irA('demos')} className="btn btn-sec">Probar las demos</a>
+            <a href="#calculadora" onClick={irA('calculadora')} className="btn btn-sec">Calcula cuánto pierdes</a>
           </div>
         </div>
 
@@ -48,7 +48,7 @@ export default function Hero() {
             fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: 1.55, color: 'var(--text-muted)',
             margin: '16px 0 0', maxWidth: 380, textAlign: 'center',
           }}>
-            No es un vídeo: es el chatbot funcionando. Más abajo lo pruebas tú.
+            Son las 23:40 y el dueño está cenando, pero el negocio sigue reservando mesas. No es un vídeo: es el chat funcionando.
           </p>
         </div>
       </div>

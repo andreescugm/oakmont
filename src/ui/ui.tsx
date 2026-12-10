@@ -1,13 +1,26 @@
 import type { CSSProperties, ReactNode } from 'react'
+import { useEffect, useRef } from 'react'
 import { m, useReducedMotion } from 'framer-motion'
+import { track } from '../analytics'
 
 export const WRAP: CSSProperties = { maxWidth: 1140, margin: '0 auto', padding: '0 clamp(20px,5vw,56px)' }
 
 export function Seccion({ id, children, tono = 'base', style }: {
   id?: string; children: ReactNode; tono?: 'base' | 'surface'; style?: CSSProperties
 }) {
+  const ref = useRef<HTMLElement>(null)
+  // Retención: cuántas visitas llegan a cada sección.
+  useEffect(() => {
+    const el = ref.current
+    if (!id || !el || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { track('ve-seccion', { id }); io.disconnect() }
+    }, { threshold: 0.25 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [id])
   return (
-    <section id={id} style={{
+    <section ref={ref} id={id} style={{
       background: tono === 'surface' ? 'var(--bg-surface)' : 'var(--bg-base)',
       borderTop: '1px solid var(--border-subtle)', padding: 'clamp(72px,10vh,120px) 0',
       scrollMarginTop: 64, ...style,

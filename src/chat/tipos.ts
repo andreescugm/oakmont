@@ -5,6 +5,7 @@ export interface Datos {
   dia?: string
   hora?: string
   coche?: string
+  precio?: string
   interes?: string
   prueba?: string
 }

@@ -15,7 +15,7 @@ const FILAS: { q: string; v: [string, string, string] }[] = [
 
 export default function Comparativa() {
   return (
-    <Seccion id="comparativa">
+    <Seccion id="comparativa" tono="surface">
       <H2 ancho="18ch">Las tres opciones que tienes, sin adornos.</H2>
       <Lead>Hay freelances muy buenos y agencias muy buenas. Esta es la diferencia de modelo, no de talento.</Lead>
       <div className="comp" role="table" aria-label="Comparativa de opciones">

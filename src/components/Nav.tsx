@@ -51,7 +51,7 @@ export default function Nav({ theme, onToggle, scrollY }: Props) {
             onClick={() => onToggle(theme === 'dark' ? 'light' : 'dark')}
             aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
             className="nav-tema">
-            {'\u25D0\uFE0E'}
+            <span className="tema-ico" aria-hidden />
           </button>
           <a href="#cierre" onClick={ir('cierre')} className="btn btn-prim nav-cta-v3">Auditoría gratis</a>
         </div>
