@@ -22,7 +22,7 @@ export function Seccion({ id, children, tono = 'base', style }: {
   return (
     <section ref={ref} id={id} style={{
       background: tono === 'surface' ? 'var(--bg-surface)' : 'var(--bg-base)',
-      borderTop: '1px solid var(--border-subtle)', padding: 'clamp(72px,10vh,120px) 0',
+      borderTop: '1px solid var(--border-subtle)', padding: 'clamp(56px,9vh,112px) 0',
       scrollMarginTop: 64, ...style,
     }}>
       <div style={WRAP}>{children}</div>

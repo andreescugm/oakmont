@@ -1,12 +1,20 @@
-import { Seccion, H2, Lead, Revela } from '../ui/ui'
-import imgMesa from '../assets/deliverable-tiempo.jpg'
+import { Seccion, H2, Lead, Nota, Revela } from '../ui/ui'
+import { PRECIOS } from '../config'
+import { eur } from '../lib/formato'
 
 const RAZONES = [
-  { t: 'Solo hacemos esto.', d: 'Webs, chat y voz para pymes. No hacemos logos, ni redes, ni campañas. Lo repetimos tanto que lo hacemos rápido y bien.' },
-  { t: 'Sin capas de por medio.', d: 'No hay director de cuentas, ni oficina en el centro, ni reuniones para preparar reuniones. Hablas con quien lo construye.' },
-  { t: 'Días, no meses.', d: 'Una web profesional en 7 a 15 días. El chat y el agente de voz, funcionando en una semana.' },
-  { t: 'Precio publicado.', d: 'Lo lees en esta página antes de hablar con nadie. Sin presupuesto a medida para lo que no es a medida.' },
-  { t: 'Te seguimos después.', d: 'Cada mes revisamos qué ha entrado, qué se ha perdido y qué hay que ajustar. No desaparecemos al cobrar.' },
+  { t: 'Solo hacemos esto', d: 'Webs, chat y voz para pymes. Lo repetimos tanto que sale rápido y bien.' },
+  { t: 'Sin capas de por medio', d: 'Ni oficina en el centro ni comerciales. Hablas con quien lo construye.' },
+  { t: 'Días, no meses', d: 'Una web en 7 a 15 días. El chat y la voz, en una semana.' },
+  { t: 'Precio a la vista', d: 'Lo lees aquí antes de hablar con nadie. Y cada mes revisamos qué ha entrado.' },
+]
+
+const FILAS: [string, string, string, string][] = [
+  ['Precio de una web', '500 a 3.000 €', '1.500 a 15.000 €', `${eur(PRECIOS.webEsencial)} a ${eur(PRECIOS.webMedidaDesde)}`],
+  ['Plazo', 'Según su carga', '1 a 3 meses', '7 a 15 días'],
+  ['Precio publicado', 'A veces', 'Casi nunca', 'Sí'],
+  ['Chat, WhatsApp y voz', 'Rara vez', 'Aparte', 'El mismo equipo'],
+  ['Garantía por escrito', 'Variable', 'Variable', 'En cada servicio'],
 ]
 
 export default function Molde() {
@@ -14,33 +22,32 @@ export default function Molde() {
     <Seccion id="molde">
       <Revela>
         <H2 ancho="20ch">Nos hicieron creer que lo bueno tenía que ser caro. No es verdad.</H2>
-        <Lead>Una agencia cobra más porque tiene más gastos, no porque haga mejor tu web. Esto es lo que hacemos distinto para cobrar menos sin hacerlo peor.</Lead>
+        <Lead>Una agencia cobra más porque tiene más gastos, no porque haga mejor tu web.</Lead>
       </Revela>
 
-      <div className="bento">
-        <Revela style={{ gridArea: 'foto' }}>
-          <figure className="bento-foto">
-            <img src={imgMesa} alt="Escritorio con un reloj de latón y un cuaderno abierto" loading="lazy" width={1721} height={914} />
-          </figure>
-        </Revela>
+      <div className="razones">
         {RAZONES.map((r, i) => (
-          <Revela key={r.t} retraso={i * 0.05} style={{ gridArea: `r${i}` }}>
-            <div className="bento-celda">
-              <h3>{r.t}</h3>
-              <p>{r.d}</p>
-            </div>
-          </Revela>
+          <div key={r.t} className="razon">
+            <span className="razon-n" aria-hidden>{String(i + 1).padStart(2, '0')}</span>
+            <div><h3>{r.t}</h3><p>{r.d}</p></div>
+          </div>
         ))}
       </div>
 
-      <p style={{
-        fontFamily: 'var(--font-sans)', fontSize: 'clamp(16.5px,1.8vw,18px)', lineHeight: 1.65,
-        color: 'var(--text-primary)', margin: '36px 0 0', maxWidth: '62ch',
-      }}>
-        Las ayudas del Kit Digital han servido a muchos negocios para tener su primera web. Si la tuya
-        cumple, perfecto. Si no te trae clientes, lo vemos juntos en la auditoría y te decimos qué
-        cambiaríamos, aunque no nos contrates.
-      </p>
+      <div className="comp2-marco">
+        <table className="comp2">
+          <caption className="sr-only">Comparativa entre freelance, agencia y Contesta</caption>
+          <thead>
+            <tr><th scope="col"><span className="sr-only">Criterio</span></th><th scope="col">Freelance</th><th scope="col">Agencia</th><th scope="col" className="nos">Contesta</th></tr>
+          </thead>
+          <tbody>
+            {FILAS.map(f => (
+              <tr key={f[0]}><th scope="row">{f[0]}</th><td>{f[1]}</td><td>{f[2]}</td><td className="nos">{f[3]}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Nota>Rangos de mercado en España según BierzoSEO (2025). Precios de Contesta sin IVA. ¿Tu web es del Kit Digital y no te trae clientes? En la auditoría te decimos qué cambiaríamos, aunque no nos contrates.</Nota>
     </Seccion>
   )
 }

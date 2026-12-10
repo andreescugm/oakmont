@@ -3,7 +3,7 @@ import { Seccion, H2, Lead } from '../ui/ui'
 import { CAL_URL, EMAIL_CONTACTO, WHATSAPP_NUMBER } from '../config'
 import { track } from '../analytics'
 
-const INTERESES = ['No lo sé aún, quiero la auditoría', 'Web nueva o mejorar la que tengo', 'Chat y WhatsApp', 'Agente que coja el teléfono']
+const INTERESES = ['Aún no lo sé', 'Mi web', 'Chat y WhatsApp', 'El teléfono']
 
 export default function Cierre() {
   const [enviado, setEnviado] = useState<string | null>(null)
@@ -40,7 +40,7 @@ export default function Cierre() {
       <div className="cierre">
         <div>
           <H2 ancho="14ch">Pide tu auditoría gratis.</H2>
-          <Lead ancho="44ch">Cuatro datos y seguimos por WhatsApp. Te contestamos en el día laborable y fijamos la videollamada cuando te venga bien.</Lead>
+          <Lead ancho="44ch">Tres datos y seguimos por WhatsApp. Fijamos la videollamada cuando te venga bien.</Lead>
           <ul className="peldano-lista" style={{ gridTemplateColumns: '1fr', marginTop: 24 }}>
             <li>Sin compromiso y sin llamadas de venta</li>
             <li>Sales con un plan aunque no nos contrates</li>
@@ -63,15 +63,17 @@ export default function Cierre() {
                 <label htmlFor="c-movil">Móvil con WhatsApp</label>
                 <input id="c-movil" name="movil" type="tel" inputMode="tel" autoComplete="tel" placeholder="600 000 000" required />
               </div>
-              <div className="campo">
-                <label htmlFor="c-interes">Qué te interesa</label>
-                <select id="c-interes" name="interes" defaultValue={INTERESES[0]}>
-                  {INTERESES.map(i => <option key={i}>{i}</option>)}
-                </select>
-              </div>
+              <fieldset className="campo chips-campo">
+                <legend>¿Qué te preocupa más?</legend>
+                <div className="chips-op">
+                  {INTERESES.map((i, k) => (
+                    <label key={i}><input type="radio" name="interes" value={i} defaultChecked={k === 0} /><span>{i}</span></label>
+                  ))}
+                </div>
+              </fieldset>
               <label className="consiento">
                 <input type="checkbox" name="consiento" required />
-                <span>Acepto que Contesta me escriba por WhatsApp sobre esta auditoría. Puedo pedir que paren cuando quiera. <a href="#privacidad">Privacidad</a>.</span>
+                <span>Acepto que Contesta me escriba por WhatsApp sobre esta auditoría. <a href="#privacidad">Privacidad</a>.</span>
               </label>
               {error && <p className="form-error" role="alert">{error}</p>}
               <button type="submit" className="btn btn-prim" style={{ width: '100%', marginTop: 6 }}>

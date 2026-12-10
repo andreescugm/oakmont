@@ -27,9 +27,9 @@ export default function Portfolio() {
     <Seccion id="portfolio" tono="surface">
       <Revela>
         <H2 ancho="20ch">Webs que hemos diseñado. Ábrelas y navega.</H2>
-        <Lead>Pocas, y hechas con el mismo cuidado que pondríamos en la tuya. No son capturas: son webs completas que puedes usar como si fueras su cliente.</Lead>
+        <Lead>No son capturas: son webs completas. Úsalas como si fueras su cliente.</Lead>
       </Revela>
-      <div className="port-v2">
+      <div className="port-v2 swipe">
         {WEBS.map((w, i) => (
           <Revela key={w.id} retraso={i * 0.06} style={w.destacado ? { gridColumn: '1 / -1' } : undefined}>
             <a href={w.url} target="_blank" rel="noopener noreferrer" className={'pv' + (w.destacado ? ' pv-dest' : '')}
@@ -46,6 +46,7 @@ export default function Portfolio() {
           </Revela>
         ))}
       </div>
+      <p className="swipe-pista" aria-hidden>Desliza para ver las tres</p>
     </Seccion>
   )
 }

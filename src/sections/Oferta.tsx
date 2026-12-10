@@ -2,20 +2,20 @@ import { eur } from '../lib/formato'
 import { Seccion, H2, Lead, Nota, Revela, irA } from '../ui/ui'
 import { PRECIOS as P } from '../config'
 import { track } from '../analytics'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 
 const AUDITORIA = [
-  ['Revisamos tu web', 'Velocidad, móvil, textos y por qué la gente se va sin escribirte.'],
-  ['Hacemos de cliente', 'Te escribimos y te llamamos como lo haría uno de verdad, y medimos cuánto tardas en contestar.'],
-  ['Te ponemos la cifra', 'Cuántos clientes se te escapan al mes y lo que valen, con tus números.'],
-  ['Te damos el plan', 'Qué paso hacer primero y qué puedes arreglar tú solo, sin contratarnos.'],
+  ['Revisamos tu web', 'Por qué la gente se va sin escribirte.'],
+  ['Hacemos de cliente', 'Te escribimos y llamamos, y medimos cuánto tardas.'],
+  ['Te ponemos la cifra', 'Lo que se te escapa al mes, con tus números.'],
+  ['Te damos el plan', 'Qué hacer primero, nos contrates o no.'],
 ]
 
 type Plan = { nombre: string; para: string; precio: string; detalle: string; destacado?: boolean }
-const BLOQUES: { paso: string; titulo: string; planes: Plan[]; garantia: string }[] = [
+const BLOQUES: { paso: string; titulo: string; corto: string; planes: Plan[]; garantia: string }[] = [
   {
-    paso: 'Paso 1', titulo: 'Web',
+    paso: 'Paso 1', titulo: 'Web', corto: 'Web',
     planes: [
       { nombre: 'Esencial', para: 'Negocio local que necesita estar bien en Google', precio: eur(P.webEsencial), detalle: 'Una página, lista en 7 días' },
       { nombre: 'Profesional', para: 'Negocio con varios servicios que quiere presupuestos', precio: eur(P.webProfesional), detalle: 'Hasta 6 páginas, textos de venta, 15 días', destacado: true },
@@ -24,7 +24,7 @@ const BLOQUES: { paso: string; titulo: string; planes: Plan[]; garantia: string 
     garantia: 'Si el primer diseño no te convence, te devolvemos la señal.',
   },
   {
-    paso: 'Paso 2', titulo: 'Chat y WhatsApp',
+    paso: 'Paso 2', titulo: 'Chat y WhatsApp', corto: 'Chat y WhatsApp',
     planes: [
       { nombre: 'Responde', para: 'Quieres que nadie se quede sin respuesta', precio: `${eur(P.chatRespuestaMes)}/mes`, detalle: `Alta ${eur(P.chatAlta)}. Chat en tu web y WhatsApp` },
       { nombre: 'Responde y sigue', para: 'Vendes algo que se piensa: coches, reformas, clínicas', precio: `${eur(P.chatSeguimientoMes)}/mes`, detalle: `Alta ${eur(P.chatAlta)}. Más seguimiento de 14 días`, destacado: true },
@@ -32,7 +32,7 @@ const BLOQUES: { paso: string; titulo: string; planes: Plan[]; garantia: string 
     garantia: 'Si un contacto tarda más de 60 segundos en recibir respuesta, ese mes no lo pagas.',
   },
   {
-    paso: 'Paso 3', titulo: 'Agente de voz',
+    paso: 'Paso 3', titulo: 'Agente de voz', corto: 'Voz',
     planes: [
       { nombre: 'Hasta 100 llamadas', para: 'Te llaman unas pocas veces al día', precio: `${eur(P.voz100Mes)}/mes`, detalle: `Alta ${eur(P.vozAlta)}` },
       { nombre: 'Hasta 300 llamadas', para: 'El teléfono no para', precio: `${eur(P.voz300Mes)}/mes`, detalle: `Alta ${eur(P.vozAlta)}`, destacado: true },
@@ -42,6 +42,7 @@ const BLOQUES: { paso: string; titulo: string; planes: Plan[]; garantia: string 
 ]
 
 export default function Oferta() {
+  const [b, setB] = useState(0)
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = ref.current
@@ -71,9 +72,6 @@ export default function Oferta() {
           </li>
         ))}
       </ol>
-      <p style={{ fontFamily: 'var(--font-sans)', fontSize: 16.5, lineHeight: 1.6, color: 'var(--text-secondary)', margin: '22px 0 0', maxWidth: '62ch' }}>
-        ¿Por qué gratis? Porque cuando ves tus números delante, la decisión es fácil. Y si no tiene sentido para ti, te lo decimos.
-      </p>
       <a href="#cierre" onClick={irA('cierre')} className="btn btn-prim" style={{ marginTop: 26 }}>Pide tu auditoría gratis</a>
 
       <div ref={ref} style={{ marginTop: 'clamp(64px,9vh,96px)' }}>
@@ -81,15 +79,20 @@ export default function Oferta() {
           fontFamily: 'var(--font-display)', fontSize: 'clamp(26px,3.4vw,36px)', fontWeight: 400,
           lineHeight: 1.15, color: 'var(--text-primary)', margin: '0 0 10px', letterSpacing: '-0.015em',
         }}>Y si después quieres que lo hagamos, esto cuesta.</h3>
-        <p style={{ fontFamily: 'var(--font-sans)', fontSize: 16.5, lineHeight: 1.6, color: 'var(--text-secondary)', margin: '0 0 30px', maxWidth: '62ch' }}>
-          Cada paso se contrata por separado. Sin permanencia en las cuotas mensuales: te quedas porque funciona.
+        <p style={{ fontFamily: 'var(--font-sans)', fontSize: 16.5, lineHeight: 1.6, color: 'var(--text-secondary)', margin: '0 0 22px', maxWidth: '62ch' }}>
+          Cada paso se contrata por separado. Sin permanencia: te quedas porque funciona.
         </p>
 
+        <div className="seg" role="tablist" aria-label="Precios por servicio">
+          {BLOQUES.map((x, k) => (
+            <button key={x.paso} role="tab" id={`precio-${k}`} aria-selected={k === b} aria-controls="precio-panel" onClick={() => setB(k)}>
+              <span className="n">{k + 1}</span>{x.corto}
+            </button>
+          ))}
+        </div>
         <div className="precios">
-          {BLOQUES.map(b => (
-            <section key={b.paso} className="precio-bloque" aria-label={`${b.paso}: ${b.titulo}`}>
-              <p className="peldano-n" style={{ margin: 0 }}>{b.paso}</p>
-              <h4>{b.titulo}</h4>
+          {[BLOQUES[b]].map(b => (
+            <section key={b.paso} id="precio-panel" role="tabpanel" aria-labelledby={`precio-${BLOQUES.indexOf(b)}`} className="precio-bloque">
               <div className="planes">
                 {b.planes.map(p => (
                   <div key={p.nombre} className={'plan' + (p.destacado ? ' plan-dest' : '')}>

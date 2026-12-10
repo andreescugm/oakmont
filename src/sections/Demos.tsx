@@ -33,7 +33,7 @@ function DemoChat({ escenario, explica }: { escenario: Escenario; explica: strin
         <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: 18, fontWeight: 600, color: 'var(--text-primary)', margin: '0 0 10px' }}>
           Lo que le llega al dueño
         </h3>
-        <p style={{ fontFamily: 'var(--font-sans)', fontSize: 16, lineHeight: 1.6, color: 'var(--text-secondary)', margin: '0 0 20px', maxWidth: '46ch' }}>
+        <p className="demo-explica" style={{ fontFamily: 'var(--font-sans)', fontSize: 16, lineHeight: 1.6, color: 'var(--text-secondary)', margin: '0 0 20px', maxWidth: '46ch' }}>
           {explica}
         </p>
         <AvisoDueno aviso={aviso} />
@@ -58,7 +58,7 @@ export default function Demos() {
   return (
     <Seccion id="demos">
       <H2 ancho="18ch">No te lo contamos. Pruébalo.</H2>
-      <Lead>Ponte en el lugar de tu cliente. Pregunta lo que preguntaría él y mira qué le llega al dueño cuando termina.</Lead>
+      <Lead>Ponte en el lugar de tu cliente y mira qué le llega al dueño cuando terminas.</Lead>
 
       <div style={{ marginTop: 36 }}>
         <div className="tabs" role="tablist" aria-label="Demos">
@@ -73,11 +73,11 @@ export default function Demos() {
         <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
           {tab === 'concesionario' && (
             <DemoChat escenario={CONCESIONARIO}
-              explica="El chat no se limita a responder. Detecta qué coche quiere, qué le preocupa y cuándo puede venir, y deja el seguimiento en marcha sin que nadie lo haga a mano." />
+              explica="Detecta qué coche quiere y cuándo puede venir, y deja el seguimiento en marcha solo." />
           )}
           {tab === 'restaurante' && (
             <DemoChat escenario={RESTAURANTE}
-              explica="Cuando el cliente confirma la reserva, el dueño recibe al momento un WhatsApp con todo apuntado. Nadie ha tenido que coger el teléfono." />
+              explica="El cliente reserva y al dueño le llega un WhatsApp con todo apuntado." />
           )}
           {tab === 'voz' && (
             <div>
@@ -93,7 +93,7 @@ export default function Demos() {
       <div className="tras-demo">
         <div>
           <p className="tras-demo-t">¿Te lo imaginas con el nombre de tu negocio?</p>
-          <p className="tras-demo-d">En la auditoría te lo enseñamos configurado con tus servicios, tus horarios y tus precios.</p>
+          <p className="tras-demo-d">En la auditoría te lo enseñamos con tus servicios y tus precios.</p>
         </div>
         <a href="#cierre" onClick={e => { track('cta-tras-demo'); irA('cierre')(e) }} className="btn btn-prim">Pide tu auditoría gratis</a>
       </div>

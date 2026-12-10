@@ -48,7 +48,7 @@ export default function Hero() {
             fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: 1.55, color: 'var(--text-muted)',
             margin: '16px 0 0', maxWidth: 380, textAlign: 'center',
           }}>
-            Son las 23:40 y el dueño está cenando, pero el negocio sigue reservando mesas. No es un vídeo: es el chat funcionando.
+            23:40. El dueño está cenando y el negocio sigue reservando mesas. No es un vídeo.
           </p>
         </div>
       </div>

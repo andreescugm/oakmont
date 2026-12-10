@@ -17,6 +17,7 @@ export type Evento =
   | 'termina-demo'   // un chat de demo llega al final
   | 'cta-tras-demo'  // botón justo después de las demos
   | 'abre-portfolio' // abre una web del portfolio
+  | 'cta-barra'      // barra fija de móvil
 
 export interface Origen {
   utm: Record<string, string>

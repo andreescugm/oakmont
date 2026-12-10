@@ -7,6 +7,7 @@ import Landing from './components/Landing'
 import Legal from './components/Legal'
 import type { LegalPage } from './components/Legal'
 import Footer from './components/Footer'
+import BarraAccion from './components/BarraAccion'
 import { capturarOrigen, cargarUmami, track } from './analytics'
 
 const LEGALES = new Set<LegalPage>(['privacidad', 'cookies', 'terminos', 'aviso-legal'])
@@ -87,7 +88,10 @@ export default function App() {
           <main><Legal page={legal} /></main>
         </>
       ) : (
-        <main><Landing /></main>
+        <>
+          <main><Landing /></main>
+          <BarraAccion />
+        </>
       )}
 
       <Footer />

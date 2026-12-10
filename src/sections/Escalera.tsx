@@ -1,65 +1,63 @@
+import { useState } from 'react'
 import { Seccion, H2, Lead, Revela, irA } from '../ui/ui'
 
 const PASOS = [
   {
-    paso: 'Paso 1 · Atraer',
-    titulo: 'Una web que convence en cinco segundos.',
+    id: 'atraer', corto: 'Atraer', titulo: 'Una web que convence en cinco segundos.',
     resuelve: 'El cliente del martes a las 22:10.',
-    incluye: ['Diseño a la altura de tu negocio', 'Textos pensados para que te pidan presupuesto', 'Rápida y perfecta en el móvil', 'Ficha de Google y SEO básico'],
-    resultado: 'Quien entra sabe en cinco segundos qué haces, cuánto cuesta y cómo pedírtelo.',
+    incluye: ['Diseño a la altura de tu negocio', 'Textos que hacen pedir presupuesto', 'Rápida y perfecta en el móvil', 'Ficha de Google y SEO básico'],
     demo: 'Ver webs que hemos hecho', ancla: 'portfolio', tab: '',
   },
   {
-    paso: 'Paso 2 · Responder',
-    titulo: 'Cada mensaje, contestado en menos de un minuto.',
+    id: 'responder', corto: 'Responder', titulo: 'Cada mensaje, contestado en menos de un minuto.',
     resuelve: 'El presupuesto del jueves a las 23:40.',
-    incluye: ['Chatbot entrenado con tus preguntas', 'WhatsApp al cliente en menos de un minuto', 'Seguimiento automático de 14 días', 'Aviso cuando hay un cliente caliente'],
-    resultado: 'Ningún mensaje sin respuesta, aunque estés durmiendo.',
+    incluye: ['Chat entrenado con tus preguntas', 'WhatsApp al cliente al momento', 'Seguimiento automático 14 días', 'Aviso cuando hay un cliente caliente'],
     demo: 'Probar el chat ahora', ancla: 'demos', tab: 'concesionario',
   },
   {
-    paso: 'Paso 3 · Atender',
-    titulo: 'Cada llamada, cogida aunque estés ocupado.',
+    id: 'atender', corto: 'Atender', titulo: 'Cada llamada, cogida aunque estés ocupado.',
     resuelve: 'La llamada del viernes a las 12:15.',
-    incluye: ['Contesta con el nombre de tu empresa', 'Agenda citas en tu calendario', 'Resumen de cada llamada por WhatsApp', 'Te pasa a ti lo que necesita una persona'],
-    resultado: 'Cada llamada atendida, a cualquier hora, sin contratar a nadie.',
+    incluye: ['Contesta con el nombre de tu negocio', 'Agenda citas en tu calendario', 'Te pasa lo que necesita una persona', 'Resumen de cada llamada por WhatsApp'],
     demo: 'Llamar al agente ahora', ancla: 'demos', tab: 'voz',
   },
 ]
 
 export default function Escalera() {
+  const [i, setI] = useState(0)
+  const p = PASOS[i]
   return (
     <Seccion id="servicios" tono="surface">
       <Revela>
         <H2 ancho="22ch">El Sistema 60 segundos: ningún cliente se queda sin respuesta.</H2>
-        <Lead>Esto tiene arreglo, y no pasa por contratar a nadie. Son tres piezas que trabajan juntas. Empiezas por la que más te duele y sumas las otras cuando tenga sentido.</Lead>
+        <Lead>Tres piezas que trabajan juntas. Empiezas por la que más te duele y sumas las otras cuando quieras.</Lead>
       </Revela>
 
-      <div className="escalera">
-        {PASOS.map((p, i) => (
-          <Revela key={p.paso} retraso={i * 0.08}>
-            <article className="peldano" style={{ marginLeft: `calc(${i} * var(--sangria))` }}>
-              <p className="peldano-n">{p.paso}</p>
-              <h3 style={{
-                fontFamily: 'var(--font-display)', fontSize: 'clamp(25px,3vw,34px)', fontWeight: 400,
-                lineHeight: 1.15, color: 'var(--text-primary)', margin: '0 0 12px', letterSpacing: '-0.015em',
-              }}>{p.titulo}</h3>
-              <p style={{ fontFamily: 'var(--font-sans)', fontSize: 16.5, lineHeight: 1.6, color: 'var(--text-secondary)', margin: '0 0 18px' }}>
-                <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Resuelve:</strong> {p.resuelve}
-              </p>
-              <ul className="peldano-lista">
-                {p.incluye.map(x => <li key={x}>{x}</li>)}
-              </ul>
-              <p style={{ fontFamily: 'var(--font-sans)', fontSize: 16.5, lineHeight: 1.6, color: 'var(--text-primary)', margin: '18px 0 16px' }}>
-                {p.resultado}
-              </p>
-              <a href={`#${p.ancla}`} onClick={e => { if (p.tab) window.dispatchEvent(new CustomEvent('demo-tab', { detail: p.tab })); irA(p.ancla)(e) }} className="enlace" style={{ fontFamily: 'var(--font-sans)', fontSize: 15.5, fontWeight: 500 }}>
-                {p.demo}
-              </a>
-            </article>
-          </Revela>
+      <div className="seg" role="tablist" aria-label="Las tres piezas del sistema" style={{ marginTop: 30 }}>
+        {PASOS.map((x, k) => (
+          <button key={x.id} role="tab" id={`paso-${x.id}`} aria-selected={k === i} aria-controls="paso-panel" onClick={() => setI(k)}>
+            <span className="n">{k + 1}</span>{x.corto}
+          </button>
         ))}
       </div>
+
+      <div className="paso-panel" id="paso-panel" role="tabpanel" aria-labelledby={`paso-${p.id}`} key={p.id}>
+        <div>
+          <h3>{p.titulo}</h3>
+          <p className="resuelve"><strong>Resuelve:</strong> {p.resuelve}</p>
+          <a href={`#${p.ancla}`} className="btn btn-sec" style={{ marginTop: 18 }}
+            onClick={e => { if (p.tab) window.dispatchEvent(new CustomEvent('demo-tab', { detail: p.tab })); irA(p.ancla)(e) }}>
+            {p.demo}
+          </a>
+        </div>
+        <ul className="peldano-lista" style={{ gridTemplateColumns: '1fr', alignContent: 'start' }}>
+          {p.incluye.map(x => <li key={x}>{x}</li>)}
+        </ul>
+      </div>
+      {i < 2 && (
+        <button type="button" className="enlace siguiente-paso" onClick={() => setI(i + 1)}>
+          Siguiente: {PASOS[i + 1].corto.toLowerCase()}
+        </button>
+      )}
     </Seccion>
   )
 }
