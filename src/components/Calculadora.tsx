@@ -1,13 +1,12 @@
 import { useMemo, useState } from 'react'
 import { PRECIO_MES, PRECIO_ALTA } from '../config'
+import { eur } from '../lib/formato'
 
 /* La pieza que construye el valor: no afirma nada, calcula con los números
    que mete el dueño. La aritmética se ve entera, a propósito. */
 
 const SE_VAN = 0.65   // de los que no te encuentran, los que llaman a otro
 
-const eur = (n: number) =>
-  n.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
 
 interface DialProps {
   etiqueta: string

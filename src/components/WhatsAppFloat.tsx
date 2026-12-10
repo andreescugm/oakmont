@@ -2,7 +2,7 @@ import { WHATSAPP_NUMBER } from '../config'
 
 export default function WhatsAppFloat() {
   if (!WHATSAPP_NUMBER) return null
-  const msg = encodeURIComponent('Hola, vengo de la web de Talos Lynx. Quiero información sobre el diagnóstico gratuito.')
+  const msg = encodeURIComponent('Hola, vengo de la web de Contesta. Quiero la auditoría gratis.')
   return (
     <a
       href={`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`}

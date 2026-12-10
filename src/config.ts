@@ -21,9 +21,21 @@ export const EMAIL_CONTACTO = 'ceo@andreescuoakmont.com'
 export const UMAMI_SRC = ''          // ej: 'https://cloud.umami.is/script.js'
 export const UMAMI_WEBSITE_ID = ''
 
-// ── Precio ─────────────────────────────────────────────────────────────
-export const PRECIO_MES = 390
-export const PRECIO_ALTA = 490
+// ── Precios ────────────────────────────────────────────────────────────
+// PROPUESTA pendiente de validar. Todo el contenido de la oferta lee de aquí.
+// Supuesto de coste en voz: ~0,15 €/min (plataforma + telefonía), 3 min por
+// llamada. Compruébalo en tu panel de Vapi antes de publicar.
+export const PRECIOS = {
+  webEsencial: 590,
+  webProfesional: 1190,
+  webMedidaDesde: 1900,
+  chatAlta: 290, chatRespuestaMes: 49, chatSeguimientoMes: 99,
+  vozAlta: 390, voz100Mes: 149, voz300Mes: 299,
+}
+
+// Precios que aún leen componentes antiguos.
+export const PRECIO_MES = PRECIOS.voz100Mes
+export const PRECIO_ALTA = PRECIOS.vozAlta
 
 // ── Agente de voz (Vapi) ───────────────────────────────────────────────
 // Una clave pública de Vapi es visible en el navegador por diseño: acaba en

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { LazyMotion, domAnimation } from 'framer-motion'
 
 import Nav from './components/Nav'
 import WhatsAppFloat from './components/WhatsAppFloat'
@@ -66,7 +67,7 @@ export default function App() {
   }, [legal])
 
   return (
-    <>
+    <LazyMotion features={domAnimation} strict>
       <WhatsAppFloat />
       <Nav theme={theme} onToggle={toggle} scrollY={scrollY} />
 
@@ -76,13 +77,12 @@ export default function App() {
             onClick={() => { window.location.hash = '' }}
             style={{
               position: 'fixed', top: 90, left: 24, zIndex: 1001,
-              fontFamily: 'var(--font-caps)', fontSize: 8, fontWeight: 600,
-              letterSpacing: 2, textTransform: 'uppercase',
+              fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 500,
               background: 'var(--bg-raised)', color: 'var(--text-secondary)',
               border: '1px solid var(--border-mid)', padding: '10px 20px', cursor: 'pointer',
             }}
           >
-            ← Volver
+            Volver
           </button>
           <main><Legal page={legal} /></main>
         </>
@@ -91,6 +91,6 @@ export default function App() {
       )}
 
       <Footer />
-    </>
+    </LazyMotion>
   )
 }
