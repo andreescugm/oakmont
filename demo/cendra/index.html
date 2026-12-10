@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CENDRA — Fuego, producto y memoria</title>
+<title>CENDRA · Fuego, producto y memoria</title>
 <meta name="description" content="CENDRA. Restaurante de alta cocina en Madrid. Un recorrido de doce tiempos alrededor del fuego, el producto y la memoria mediterránea.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* ============ SISTEMA ============ */
 :root{
@@ -15,8 +15,8 @@
   --ash:#151310;
   --ash-2:#1C1915;
   --ivory:#EDE6D8;
-  --ivory-dim:rgba(237,230,216,.62);
-  --ivory-faint:rgba(237,230,216,.38);
+  --ivory-dim:rgba(237,230,216,.76);
+  --ivory-faint:rgba(237,230,216,.58);
   --champagne:#C8B189;
   --gold:#9A7B45;
   --burgundy:#3D1B20;
@@ -32,7 +32,7 @@ body{
   background:var(--carbon);
   color:var(--ivory);
   font-family:var(--sans);
-  font-weight:300;
+  font-weight:400;
   line-height:1.7;
   letter-spacing:.02em;
   -webkit-font-smoothing:antialiased;
@@ -44,21 +44,21 @@ a{color:inherit;text-decoration:none}
 
 /* grano cinematográfico global */
 body::after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.5;
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.12;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ============ TIPOGRAFÍA ============ */
 .eyebrow{
-  font-family:var(--sans);font-size:.68rem;font-weight:300;
-  letter-spacing:.5em;text-transform:uppercase;color:var(--champagne);
+  font-family:var(--sans);font-size:.82rem;font-weight:400;
+  letter-spacing:.42em;text-transform:uppercase;color:var(--champagne);
 }
-h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.15}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15}
 .display{font-size:clamp(2.6rem,6vw,5.2rem);letter-spacing:.01em}
 .title{font-size:clamp(2rem,4vw,3.4rem)}
 .lede{
   font-family:var(--serif);font-size:clamp(1.25rem,2vw,1.7rem);
-  font-weight:300;font-style:italic;color:var(--ivory-dim);line-height:1.6;
+  font-weight:400;font-style:italic;color:var(--ivory-dim);line-height:1.6;
 }
 p{color:var(--ivory-dim);max-width:56ch}
 
@@ -74,7 +74,7 @@ nav.scrolled{background:rgba(13,12,10,.92);backdrop-filter:blur(14px);padding:1r
 .wordmark{font-family:var(--serif);font-size:1.25rem;letter-spacing:.55em;font-weight:400;padding-left:.55em}
 .nav-links{display:flex;gap:2.6rem;align-items:center}
 .nav-links a{
-  font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--ivory-faint);
+  font-size:.84rem;letter-spacing:.32em;text-transform:uppercase;color:var(--ivory-faint);
   transition:color .6s;position:relative;
 }
 .nav-links a:hover{color:var(--ivory)}
@@ -83,7 +83,7 @@ nav.scrolled{background:rgba(13,12,10,.92);backdrop-filter:blur(14px);padding:1r
   padding:.65rem 1.5rem;transition:background .6s,color .6s!important;
 }
 .nav-cta:hover{background:var(--gold);color:var(--carbon)!important}
-.lang-toggle{display:flex;gap:.7rem;font-size:.68rem;letter-spacing:.2em;color:var(--ivory-faint)}
+.lang-toggle{display:flex;gap:.7rem;font-size:.82rem;letter-spacing:.2em;color:var(--ivory-faint)}
 .lang-toggle button{
   background:none;border:none;color:inherit;font:inherit;cursor:pointer;
   letter-spacing:inherit;padding:0;transition:color .5s;
@@ -115,7 +115,7 @@ header{position:relative;height:100vh;min-height:640px;display:flex;align-items:
 .hero-ctas{display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
 .scroll-hint{
   position:absolute;bottom:2.4rem;left:50%;transform:translateX(-50%);z-index:2;
-  font-size:.62rem;letter-spacing:.45em;text-transform:uppercase;color:var(--ivory-faint);
+  font-size:.78rem;letter-spacing:.45em;text-transform:uppercase;color:var(--ivory-faint);
 }
 .scroll-hint::after{
   content:"";display:block;width:1px;height:52px;margin:1rem auto 0;
@@ -126,7 +126,7 @@ header{position:relative;height:100vh;min-height:640px;display:flex;align-items:
 
 /* ============ BOTONES ============ */
 .btn{
-  display:inline-block;font-family:var(--sans);font-size:.7rem;font-weight:300;
+  display:inline-block;font-family:var(--sans);font-size:.84rem;font-weight:300;
   letter-spacing:.38em;text-transform:uppercase;padding:1.05rem 2.6rem;
   border:1px solid var(--gold);color:var(--ivory);cursor:pointer;background:transparent;
   transition:background .7s var(--ease),color .7s,letter-spacing .7s;
@@ -181,7 +181,7 @@ section{padding:clamp(6rem,12vw,10.5rem) clamp(1.4rem,6vw,7rem);position:relativ
 .g-item:hover .ph{transform:scale(1.05)}
 .g-item figcaption{
   position:absolute;left:1.4rem;bottom:1.2rem;z-index:2;
-  font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ivory-dim);
+  font-size:.78rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ivory-dim);
 }
 .g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,7,6,.55),transparent 40%)}
 /* fotografía editorial con grade cálido unificado */
@@ -206,14 +206,14 @@ section{padding:clamp(6rem,12vw,10.5rem) clamp(1.4rem,6vw,7rem);position:relativ
 }
 .portrait::after{content:"";position:absolute;inset:0;border:1px solid var(--hairline);margin:1.2rem;pointer-events:none}
 .chef-sign{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--champagne);margin-top:2.4rem}
-.chef-role{font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ivory-faint);margin-top:.4rem}
+.chef-role{font-size:.8rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ivory-faint);margin-top:.4rem}
 
 /* ============ BODEGA ============ */
 #bodega{background:linear-gradient(180deg,var(--carbon),#171013 45%,var(--carbon));text-align:center}
 #bodega .lede{margin:0 auto;max-width:38ch}
 .cellar-stats{display:flex;justify-content:center;gap:clamp(3rem,8vw,7rem);margin-top:4.5rem;flex-wrap:wrap}
 .stat .n{font-family:var(--serif);font-size:clamp(2.4rem,4vw,3.6rem);color:var(--champagne);font-weight:300}
-.stat .l{font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ivory-faint);margin-top:.6rem}
+.stat .l{font-size:.78rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ivory-faint);margin-top:.6rem}
 
 /* ============ PRIVATE ============ */
 #privado .split{align-items:stretch}
@@ -226,7 +226,7 @@ section{padding:clamp(6rem,12vw,10.5rem) clamp(1.4rem,6vw,7rem);position:relativ
 #voces{text-align:center}
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(2.5rem,5vw,5rem);max-width:1180px;margin:0 auto}
 .quote q{font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.55;color:var(--ivory-dim);quotes:"“" "”"}
-.quote cite{display:block;margin-top:1.6rem;font-style:normal;font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ivory-faint)}
+.quote cite{display:block;margin-top:1.6rem;font-style:normal;font-size:.78rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ivory-faint)}
 .laurel{margin-top:5rem;font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--champagne);letter-spacing:.06em}
 
 /* ============ RESERVA ============ */
@@ -235,7 +235,7 @@ section{padding:clamp(6rem,12vw,10.5rem) clamp(1.4rem,6vw,7rem);position:relativ
 form{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;margin-top:3.5rem}
 .field{display:flex;flex-direction:column;gap:.7rem}
 .field.full{grid-column:1/-1}
-label{font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ivory-faint)}
+label{font-size:.78rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ivory-faint)}
 input,select,textarea{
   background:transparent;border:none;border-bottom:1px solid var(--hairline);
   color:var(--ivory);font-family:var(--serif);font-size:1.15rem;font-weight:300;
@@ -260,11 +260,11 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.75) sepia(.3)
 /* ============ FOOTER ============ */
 footer{border-top:1px solid var(--hairline);padding:clamp(4rem,8vw,6rem) clamp(1.4rem,6vw,7rem) 3rem}
 .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;max-width:1280px;margin:0 auto}
-.foot-grid h4{font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--champagne);font-weight:300;margin-bottom:1.4rem;font-family:var(--sans)}
+.foot-grid h4{font-size:.78rem;letter-spacing:.4em;text-transform:uppercase;color:var(--champagne);font-weight:300;margin-bottom:1.4rem;font-family:var(--sans)}
 .foot-grid p,.foot-grid a{font-size:.85rem;color:var(--ivory-faint);display:block;line-height:2.1}
 .foot-grid a:hover{color:var(--ivory)}
 .foot-mark{font-family:var(--serif);font-size:1.6rem;letter-spacing:.5em;margin-bottom:1.2rem}
-.legal{max-width:1280px;margin:4rem auto 0;padding-top:2rem;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.68rem;letter-spacing:.14em;color:rgba(237,230,216,.3)}
+.legal{max-width:1280px;margin:4rem auto 0;padding-top:2rem;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.82rem;letter-spacing:.14em;color:rgba(237,230,216,.55)}
 .legal a{color:inherit}
 .legal a:hover{color:var(--ivory-dim)}
 
@@ -303,7 +303,7 @@ footer{border-top:1px solid var(--hairline);padding:clamp(4rem,8vw,6rem) clamp(1
 .cv-desc{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,1.8vw,1.35rem);color:var(--ivory-dim);max-width:44ch;margin:0 auto 1.8rem}
 .cv-row{display:flex;align-items:center;gap:2rem;justify-content:center;flex-wrap:wrap}
 .cv-price{font-family:var(--serif);font-size:1.7rem;color:var(--champagne)}
-.cv-voice{background:transparent;border:1px solid var(--hairline);color:var(--ivory-dim);font-family:var(--sans);font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;padding:.85rem 1.6rem;cursor:pointer;transition:border-color .5s,color .5s}
+.cv-voice{background:transparent;border:1px solid var(--hairline);color:var(--ivory-dim);font-family:var(--sans);font-size:.78rem;letter-spacing:.35em;text-transform:uppercase;padding:.85rem 1.6rem;cursor:pointer;transition:border-color .5s,color .5s}
 .cv-voice:hover{border-color:var(--gold);color:var(--champagne)}
 .cv-dots{position:absolute;bottom:2.6rem;left:50%;transform:translateX(-50%);display:flex;gap:.6rem;z-index:3}
 .cv-dots button{width:9px;height:3px;padding:0;border:none;background:rgba(237,230,216,.3);cursor:pointer;transition:all .4s var(--ease)}
@@ -314,25 +314,33 @@ footer{border-top:1px solid var(--hairline);padding:clamp(4rem,8vw,6rem) clamp(1
 @keyframes cvInR{0%{opacity:0;transform:translateX(90px) rotate(2.5deg) scale(.97)}100%{opacity:1;transform:none}}
 @keyframes cvInL{0%{opacity:0;transform:translateX(-90px) rotate(-2.5deg) scale(.97)}100%{opacity:1;transform:none}}
 @media(max-width:700px){.cv-arrow{display:none}}
+@media(max-width:600px){
+  .lang-toggle{display:none}
+  .talos-badge .long{display:none}
+  .talos-badge{left:.8rem;bottom:.9rem}
+  .mtr-fab{right:.8rem;bottom:.8rem;height:44px}
+  .gallery{grid-template-columns:1fr}
+  .g-1,.g-2,.g-3,.g-4,.g-5{grid-column:1/-1;aspect-ratio:4/3}
+}
 /* ===== BADGE TALOS ===== */
-.talos-badge{position:fixed;left:1.2rem;bottom:1.2rem;z-index:200;font-family:var(--sans);font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ivory-faint);border:1px solid var(--hairline);background:rgba(13,12,10,.8);backdrop-filter:blur(8px);padding:.7rem 1.1rem;transition:color .5s,border-color .5s}
+.talos-badge{position:fixed;left:1.2rem;bottom:1.2rem;z-index:200;font-family:var(--sans);font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ivory-faint);border:1px solid var(--hairline);background:rgba(13,12,10,.8);backdrop-filter:blur(8px);padding:.7rem 1.1rem;transition:color .5s,border-color .5s}
 .talos-badge:hover{color:var(--champagne);border-color:var(--gold)}
 /* ===== MAITRE DIGITAL ===== */
-.mtr-fab{position:fixed;right:1.4rem;bottom:1.4rem;z-index:210;width:56px;height:56px;border-radius:50%;border:1px solid var(--gold);background:rgba(13,12,10,.85);color:var(--champagne);font-size:1.25rem;cursor:pointer;backdrop-filter:blur(8px);transition:transform .3s var(--ease)}
+.mtr-fab{position:fixed;right:1.4rem;bottom:1.4rem;z-index:210;min-width:56px;height:48px;padding:0 1.2rem;border-radius:999px;font-family:var(--serif);font-style:italic;letter-spacing:.04em;border:1px solid var(--gold);background:rgba(13,12,10,.85);color:var(--champagne);font-size:1.25rem;cursor:pointer;backdrop-filter:blur(8px);transition:transform .3s var(--ease)}
 .mtr-fab:hover{transform:scale(1.07)}
 .mtr-panel{position:fixed;right:1.4rem;bottom:5.6rem;z-index:210;width:min(360px,calc(100vw - 2.8rem));height:430px;background:var(--ash);border:1px solid var(--hairline);display:none;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .mtr-panel.open{display:flex}
-.mtr-head{padding:.9rem 1.1rem;border-bottom:1px solid var(--hairline);font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:var(--champagne)}
+.mtr-head{padding:.9rem 1.1rem;border-bottom:1px solid var(--hairline);font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--champagne)}
 .mtr-log{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.7rem}
 .mtr-msg{max-width:86%;padding:.7rem .95rem;font-size:.85rem;line-height:1.55;border:1px solid var(--hairline)}
 .mtr-msg.bot{align-self:flex-start;background:rgba(237,230,216,.04);color:var(--ivory-dim)}
 .mtr-msg.you{align-self:flex-end;background:rgba(154,123,69,.16);color:var(--ivory)}
 .mtr-chips{padding:.5rem .8rem;display:flex;gap:.5rem;flex-wrap:wrap}
-.mtr-chips button{background:transparent;border:1px solid var(--hairline);color:var(--ivory-faint);font-family:var(--sans);font-size:.68rem;letter-spacing:.1em;padding:.35rem .7rem;cursor:pointer;transition:color .4s,border-color .4s}
+.mtr-chips button{background:transparent;border:1px solid var(--hairline);color:var(--ivory-faint);font-family:var(--sans);font-size:.82rem;letter-spacing:.1em;padding:.35rem .7rem;cursor:pointer;transition:color .4s,border-color .4s}
 .mtr-chips button:hover{color:var(--champagne);border-color:var(--gold)}
 .mtr-input{display:flex;border-top:1px solid var(--hairline)}
 .mtr-input input{flex:1;background:transparent;border:none;outline:none;color:var(--ivory);font-family:var(--serif);font-size:1rem;padding:.85rem 1rem}
-.mtr-input button{background:var(--gold);border:none;color:var(--carbon);font-family:var(--sans);font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;padding:0 1.2rem;cursor:pointer}
+.mtr-input button{background:var(--gold);border:none;color:var(--carbon);font-family:var(--sans);font-size:.76rem;letter-spacing:.25em;text-transform:uppercase;padding:0 1.2rem;cursor:pointer}
 </style>
 </head>
 <body>
@@ -423,7 +431,6 @@ footer{border-top:1px solid var(--hairline);padding:clamp(4rem,8vw,6rem) clamp(1
       <p class="cv-desc" id="cvDesc"></p>
       <div class="cv-row">
         <span class="cv-price" id="cvPrice"></span>
-        <button class="cv-voice" id="cvVoice" type="button">&#128266; Que se lo cuente la casa</button>
       </div>
     </div>
     <button class="cv-arrow cv-left" id="cvPrev" type="button" aria-label="Anterior">&#8592;</button>
@@ -448,7 +455,7 @@ footer{border-top:1px solid var(--hairline);padding:clamp(4rem,8vw,6rem) clamp(1
     <div class="reveal">
       <span class="eyebrow" data-es="La visión" data-en="The vision">La visión</span>
       <h2 class="title" style="margin:1.4rem 0 2rem" data-es="Una disciplina de precisión, emoción y contención" data-en="A discipline of precision, emotion and restraint">Una disciplina de precisión, emoción y contención</h2>
-      <p data-es="Dirigido por un equipo que entiende la cocina como un oficio lento. Cada gesto se repite hasta desaparecer; lo que queda en el plato es solo lo esencial: el producto, el fuego y el recuerdo de una cocina que ya existía antes que nosotros." data-en="Led by a team that understands cooking as a slow craft. Every gesture is repeated until it disappears; what remains on the plate is only the essential — the produce, the fire, and the memory of a cuisine that existed long before us.">Dirigido por un equipo que entiende la cocina como un oficio lento. Cada gesto se repite hasta desaparecer; lo que queda en el plato es solo lo esencial: el producto, el fuego y el recuerdo de una cocina que ya existía antes que nosotros.</p>
+      <p data-es="Dirigido por un equipo que entiende la cocina como un oficio lento. Cada gesto se repite hasta desaparecer; lo que queda en el plato es solo lo esencial: el producto, el fuego y el recuerdo de una cocina que ya existía antes que nosotros." data-en="Led by a team that understands cooking as a slow craft. Every gesture is repeated until it disappears; what remains on the plate is only the essential: the produce, the fire, and the memory of a cuisine that existed long before us.">Dirigido por un equipo que entiende la cocina como un oficio lento. Cada gesto se repite hasta desaparecer; lo que queda en el plato es solo lo esencial: el producto, el fuego y el recuerdo de una cocina que ya existía antes que nosotros.</p>
       <div class="chef-sign">Elena Sarrión</div>
       <div class="chef-role" data-es="Chef y directora creativa" data-en="Chef & creative director">Chef y directora creativa</div>
     </div>
@@ -490,7 +497,7 @@ footer{border-top:1px solid var(--hairline);padding:clamp(4rem,8vw,6rem) clamp(1
       <cite data-es="Crítica gastronómica" data-en="Food critic">Crítica gastronómica</cite>
     </div>
     <div class="quote reveal">
-      <q data-es="El comedor más silencioso y más emocionante de Madrid." data-en="The quietest — and most thrilling — dining room in Madrid.">El comedor más silencioso y más emocionante de Madrid.</q>
+      <q data-es="El comedor más silencioso y más emocionante de Madrid." data-en="The quietest and most thrilling dining room in Madrid.">El comedor más silencioso y más emocionante de Madrid.</q>
       <cite data-es="Prensa internacional" data-en="International press">Prensa internacional</cite>
     </div>
     <div class="quote reveal">
@@ -563,7 +570,7 @@ footer{border-top:1px solid var(--hairline);padding:clamp(4rem,8vw,6rem) clamp(1
     </div>
     <div>
       <h4 data-es="Horario" data-en="Hours">Horario</h4>
-      <p data-es="Martes — Sábado<br>19:30 — 23:30<br>Domingo y lunes, cerrado" data-en="Tuesday — Saturday<br>7:30pm — 11:30pm<br>Closed Sunday & Monday">Martes — Sábado<br>19:30 — 23:30<br>Domingo y lunes, cerrado</p>
+      <p data-es="Martes a sábado<br>19:30 a 23:30<br>Domingo y lunes, cerrado" data-en="Tuesday to Saturday<br>7:30pm to 11:30pm<br>Closed Sunday & Monday">Martes a sábado<br>19:30 a 23:30<br>Domingo y lunes, cerrado</p>
     </div>
     <div>
       <h4 data-es="Contacto" data-en="Contact">Contacto</h4>
@@ -593,7 +600,7 @@ function setLang(l){
   document.getElementById('btn-en').classList.toggle('active',l==='en');
   document.querySelectorAll('[data-es]').forEach(el=>{el.innerHTML=el.dataset[l];});
   document.querySelectorAll('[data-ph-es]').forEach(el=>{el.placeholder=l==='es'?el.dataset.phEs:el.dataset.phEn;});
-  document.title=l==='es'?'CENDRA — Fuego, producto y memoria':'CENDRA — Fire, produce and memory';
+  document.title=l==='es'?'CENDRA · Fuego, producto y memoria':'CENDRA · Fire, produce and memory';
 }
 
 /* ===== nav ===== */
@@ -624,9 +631,9 @@ document.getElementById('resForm').addEventListener('submit',e=>{
 (()=>{const d=new Date().toISOString().split('T')[0];document.getElementById('f-date').min=d;})();
 </script>
 
-<a class="talos-badge" href="https://andreescuoakmont.com" target="_blank" rel="noopener">Demo &middot; construida por Contesta &rarr;</a>
+<a class="talos-badge" href="https://andreescuoakmont.com/#portfolio">Demo<span class="long"> &middot; construida por</span> &middot; Contesta</a>
 
-<button class="mtr-fab" id="mtrFab" type="button" aria-label="Hablar con el ma&icirc;tre">&#128172;</button>
+<button class="mtr-fab" id="mtrFab" type="button" aria-label="Hablar con el ma&icirc;tre">Ma&icirc;tre</button>
 <div class="mtr-panel" id="mtrPanel">
   <div class="mtr-head">Ma&icirc;tre digital &middot; CENDRA &middot; por Contesta</div>
   <div class="mtr-log" id="mtrLog"></div>
@@ -648,11 +655,11 @@ document.getElementById('resForm').addEventListener('submit',e=>{
   var U='https://images.unsplash.com/';
   var Q='auto=format&fit=crop&w=1800&q=80';
   var DISHES=[
-    {num:'I', name:'Pato trufado', desc:'Magret madurado veenti&uacute;n d&iacute;as, trufa negra de Soria y reducci&oacute;n de Pedro Xim&eacute;nez.', price:'28 \u20ac', img:U+'photo-1546833999-b9f581a1996d?'+Q, audio:'plato-pato'},
-    {num:'II', name:'C&eacute;sar de corral', desc:'Pollo de corral a la brasa, parmesano de veinticuatro meses y anchoa del Cant&aacute;brico.', price:'14 \u20ac', img:U+'photo-1512621776951-a57141f2eefd?'+Q, audio:'plato-cesar'},
-    {num:'III', name:'Lechazo 18 horas', desc:'Asado lento sobre brasa de encina. Se corta con cuchara, se recuerda a&ntilde;os.', price:'24 \u20ac', img:U+'photo-1544025162-d76694265947?'+Q, audio:'plato-lechazo'},
-    {num:'IV', name:'Pulpo a la brasa', desc:'Carb&oacute;n de encina, piment&oacute;n de la Vera y parmentier de patata asada.', price:'19 \u20ac', img:U+'photo-1599487488170-d11ec9c172f0?'+Q, audio:'plato-pulpo'},
-    {num:'V', name:'Torrija de brioche', desc:'Caramelizada al momento, helado de leche merengada. El final que pide la mesa.', price:'8 \u20ac', img:U+'photo-1551024506-0bccd828d307?'+Q, audio:'plato-torrija'}
+    {num:'I', name:'Calabaza asada', desc:'Crema de calabaza asada a la le&ntilde;a, aceite de piment&oacute;n de la Vera y pipas tostadas.', price:'12 \u20ac', img:U+'photo-1613844237701-8f3664fc2eff?'+Q},
+    {num:'II', name:'Lubina salvaje', desc:'Lomo de lubina de anzuelo, pisto de la huerta y aceite de albahaca fresca.', price:'26 \u20ac', img:U+'photo-1467003909585-2f8a72700288?'+Q},
+    {num:'III', name:'Arroz de marisco', desc:'Arroz seco a la le&ntilde;a con mejill&oacute;n, gamba roja y fumet de roca. M&iacute;nimo dos personas.', price:'24 \u20ac', img:U+'photo-1534080564583-6be75777b70a?'+Q},
+    {num:'IV', name:'Lomo alto madurado', desc:'Vaca rubia gallega madurada cuarenta y cinco d&iacute;as, a la brasa de encina y cortada en sala.', price:'34 \u20ac', img:U+'photo-1529692236671-f1f6cf9683ba?'+Q},
+    {num:'V', name:'Toffee y leche merengada', desc:'Helado de leche merengada, toffee templado servido en mesa y teja de almendra.', price:'9 \u20ac', img:U+'photo-1551024506-0bccd828d307?'+Q}
   ];
   var ROMAN=['I','II','III','IV','V'];
   var idx=0, layerA=true, curAudio=null;
@@ -688,11 +695,6 @@ document.getElementById('resForm').addEventListener('submit',e=>{
   }
   document.getElementById('cvPrev').addEventListener('click',function(){go(-1)});
   document.getElementById('cvNext').addEventListener('click',function(){go(1)});
-  document.getElementById('cvVoice').addEventListener('click',function(e){
-    e.stopPropagation(); stopAudio();
-    curAudio=new Audio('/voice/'+DISHES[idx].audio+'.mp3');
-    curAudio.play().catch(function(){});
-  });
   var stage=document.getElementById('cvStage'), dragX=null;
   stage.addEventListener('pointerdown',function(e){ if(e.target.tagName!=='BUTTON') dragX=e.clientX; });
   stage.addEventListener('pointerup',function(e){
@@ -719,17 +721,17 @@ document.getElementById('resForm').addEventListener('submit',e=>{
     t=t.toLowerCase();
     if(/chiste|broma|humor|gracioso/.test(t)){
       jokes++;
-      if(jokes>2) return 'Con humor me defiendo, se&ntilde;or&iacute;a, pero mi oficio es su mesa. Las reservas se abren con seis semanas de antelaci&oacute;n &mdash; &iquest;la tomamos?';
-      var J=['&iquest;Sabe por qu&eacute; el lechazo tarda dieciocho horas? Porque la prisa nunca ha cocinado nada memorable.','Un comensal pregunt&oacute; si el men&uacute; ten&iacute;a fin. Le dijimos que s&iacute;: la torrija. Todo lo dem&aacute;s es el camino.'];
+      if(jokes>2) return 'Con humor me defiendo, se&ntilde;or&iacute;a, pero mi oficio es su mesa. Las reservas se abren con seis semanas de antelaci&oacute;n. &iquest;La tomamos?';
+      var J=['&iquest;Sabe por qu&eacute; el lomo alto madura cuarenta y cinco d&iacute;as? Porque la prisa nunca ha cocinado nada memorable.','Un comensal pregunt&oacute; si el men&uacute; ten&iacute;a fin. Le dijimos que s&iacute;: la torrija. Todo lo dem&aacute;s es el camino.'];
       return J[(jokes-1)%J.length];
     }
     if(/reserv|mesa|hueco|sitio/.test(t)) return 'Ser&aacute; un placer. Las reservas se abren con seis semanas de antelaci&oacute;n; ind&iacute;queme fecha y comensales y tomo nota ahora mismo. La confirmaci&oacute;n llega por correo en minutos. &#10003;';
     if(/alerg|celiac|gluten|intoler/.test(t)) return 'Queda anotado para cocina antes de su llegada: el men&uacute; se adapta por completo, incluido pan sin gluten horneado en casa. &#10003;';
-    if(/carta|recomien|men[u&uacute;]|plato|comer/.test(t)) return 'El recorrido completo son doce tiempos. Si me permite: no se pierda el lechazo de dieciocho horas &mdash; es el motivo por el que se cruza media provincia. Y deje sitio para la torrija.';
-    if(/horario|hora|abr|cierr/.test(t)) return 'La sala abre de martes a s&aacute;bado, de 19:30 a 23:30. Yo, en cambio, atiendo a cualquier hora &mdash; incluidas las ideas de madrugada.';
+    if(/carta|recomien|men[u&uacute;]|plato|comer/.test(t)) return 'El recorrido completo son doce tiempos. Si me permite: no se pierda el lomo alto madurado: es el motivo por el que se cruza media provincia. Y deje sitio para la torrija.';
+    if(/horario|hora|abr|cierr/.test(t)) return 'La sala abre de martes a s&aacute;bado, de 19:30 a 23:30. Yo, en cambio, atiendo a cualquier hora, incluidas las ideas de madrugada.';
     if(/precio|cuesta|vale/.test(t)) return 'El Men&uacute; Cendra son 165 &euro;; con maridaje de bodega, 260 &euro;. La mesa del chef, frente a la brasa, 290 &euro;.';
     if(/hola|buenas/.test(t)) return 'Bienvenido a CENDRA. Soy el ma&icirc;tre digital de la casa: reservas, alergias y recomendaciones, a cualquier hora.';
-    return 'Eso merece la atenci&oacute;n del equipo de sala &mdash; lo traslado. Para reservas, alergias o la carta, soy todo suyo.';
+    return 'Eso merece la atenci&oacute;n del equipo de sala: lo traslado. Para reservas, alergias o la carta, soy todo suyo.';
   }
   function send(txt){
     var t=(txt||input.value).trim(); if(!t)return;
@@ -739,7 +741,7 @@ document.getElementById('resForm').addEventListener('submit',e=>{
   fab.addEventListener('click',function(){
     panel.classList.toggle('open');
     if(panel.classList.contains('open')&&!log.children.length){
-      add('bot','Bienvenido a CENDRA. Puedo reservarle mesa, anotar alergias o recomendarle la carta &mdash; a las 20:00 o a las 3:00 de la madrugada. Usted dir&aacute;.');
+      add('bot','Bienvenido a CENDRA. Puedo reservarle mesa, anotar alergias o recomendarle la carta, a las 20:00 o a las 3:00 de la madrugada. Usted dir&aacute;.');
     }
   });
   document.getElementById('mtrSend').addEventListener('click',function(){send()});
